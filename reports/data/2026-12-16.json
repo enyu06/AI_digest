@@ -1,6 +1,89 @@
 {
- "enriched": false,
+ "enriched": true,
  "papers": [
+  {
+   "source": "arXiv",
+   "title": "AMOCS: Amortized Optimization for Fast Covariance Steering",
+   "url": "https://arxiv.org/abs/2612.20033",
+   "summary": "This article, employing tools from amortized optimization, establishes a new framework that enables fast solution of discrete-time covariance steering problems under chance constraints. We exploit a neural network to learn the solution of a class of covariance steering problems, which are typically solved as semi-definite programs (SDPs), and provide hard guarantees for the terminal and chance constraints. Therefore, the cost of solving an SDP is effectively replaced by the substantially smaller cost of a single inference. We develop a closed-form, differentiable algorithm that modifies the feedback gains predicted by the neural network to guarantee satisfaction of the terminal covariance constraint. Moreover, we enforce the terminal mean constraints as well as the chance constraints through a convex quadratic program, which is implemented as a differentiable convex optimization layer. Compared against state-of-the art covariance steering algorithms, our framework offers orders of magnitude improvement in computation time, while incurring only minimal loss in terms of optimality. We demonstrate the proposed framework on examples of practical interest, namely path planning for quadrotor landing and spacecraft inspection maneuver control.",
+   "authors": [
+    "Dimitrios Moustroufis",
+    "Siddhartha Ganguly",
+    "Panagiotis Tsiotras"
+   ],
+   "published": "2026-12-15T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit",
+    "ml"
+   ],
+   "title_ja": "AMOCS: 高速共分散ステアリングのための償却最適化",
+   "summary_ja": "離散時間共分散ステアリング問題の高速解法として、ニューラルネットワークを用いた償却最適化フレームワークを提案する。半正定値計画（SDP）の計算コストを単一の推論コストに置き換えつつ、終端共分散制約と確率制約（chance constraints）の厳密な充足を保証する。予測されたフィードバックゲインを修正する閉形式アルゴリズムと、微分可能な凸最適化レイヤーを組み合わせて制約を強制する。四脚ロボットの着陸や宇宙機の接近機動制御において、計算時間を桁違いに短縮しつつ最適性の損失を最小限に抑えることを示した。",
+   "relevance": 95,
+   "relevance_reason": "機械学習による軌道制御・最適化の高速化と宇宙機応用が関心に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "Joint Constellation Design for a Dual-Layer Orbital Data Center Providing LLM Inference Services",
+   "url": "https://arxiv.org/abs/2612.22339",
+   "summary": "An Orbital data center (ODC) has attracted increasing interest as an alternative to terrestrial computing infrastructure. A dawn-dusk sun-synchronous orbit favors solar power generation, but placing all computing satellites in a single orbital plane limits direct access from geographically dispersed ground sites. We address this limitation by jointly designing a Walker-Delta relay constellation and a single-plane computing constellation for large language model (LLM) inference. A multiobjective mixed-integer linear program formulation that couples the orbital geometry and size of both constellations with time-dependent routing and workload allocation is developed. The model assigns inference requests to available onboard processors and routes the responses back to the originating ground sites. For each candidate constellation, spacecraft mass and launch requirements have been assessed considering the impact of radiation exposure. A piecewise linear upper bound on the load-dependent delay term allows us to include processor queuing in the same formulation. The deployment cost index is minimized subject to site-specific service requirements and mean end-to-end latency constraints for various demand levels. A relaxation of the joint design problem provides a lower bound for assessing solution quality. In a one-year case study, the two-layer design served the full modeled demand while meeting the mean latency requirement. Under the baseline weights, the deployment cost index of the proposed dual-layer architecture was 37.65 percent lower than that of a Walker-Delta constellation, at the cost of a 0.154 s increase in mean end-to-end latency.",
+   "authors": [
+    "Hui-Cheol Yua",
+    "Minchan Songa",
+    "Byeong-Un Job",
+    "Jaemyung Ahn"
+   ],
+   "published": "2026-12-15T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit",
+    "llm"
+   ],
+   "title_ja": "LLM推論サービスを提供する二層軌道データセンターのための共同星座設計",
+   "summary_ja": "本論文は、LLM推論サービスを提供する軌道データセンター（ODC）の設計を提案する。単一軌道面による地理的アクセス制限を克服するため、Walker-Delta型の中継星座と単一軌道面の計算星座を統合した二層アーキテクチャを構築した。軌道幾何学、ワークロード割り当て、およびプロセッサのキューイング遅延を考慮した多目的混合整数線形計画（MILP）モデルを定式化し、デプロイコストとレイテンシの最適化を行った。1年間のケーススタディでは、単一星座と比較してデプロイコスト指数を37.65%削減しつつ、平均エンドツーエンドレイテンシ要件を満たすことを示した。",
+   "relevance": 95,
+   "relevance_reason": "LLM推論と軌道設計・最適化の両関心を満たす"
+  },
+  {
+   "source": "arXiv",
+   "title": "astrograd: a modular, differentiable astrodynamics library for massively parallel simulations and code generation",
+   "url": "https://arxiv.org/abs/2612.19054",
+   "summary": "We introduce astrograd, a Python astrodynamics library that combines automatic differentiation, hardware-accelerated parallel execution and embedded code generation with models specific to Guidance, Navigation and Control applications. The library is built around a single idea: assemble a differentiable simulator once from reusable modules, then run it unmodified across many numerical computing backends. Simulators built with astrograd can be coupled with deep-learning components and executed with massive parallelism on machine-learning frameworks such as JAX, PyTorch or TensorFlow. The same models work directly with CasADi for optimal control and estimation, or can be compiled to embedded code for flight processors. astrograd ships with validated modules for the orbital environment, rigid body dynamics, ephemerides, frame and time conversions, numerical integration and finite-state machines needed to build sophisticated spacecraft simulators for control system development and verification. astrograd is released under a permissive open-source license for the aerospace community, together with representative examples and tutorials covering hardware accelerated robust satellite control design, frequency-domain analysis, re-entry corridor analysis, uncertainty propagation, trajectory optimization and embedded code generation.",
+   "authors": [
+    "Valentin Preda",
+    "Nazar Misyats",
+    "Frederik Markus",
+    "Lorenzo Capra"
+   ],
+   "published": "2026-12-15T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "astrograd: 大規模並列シミュレーションとコード生成のためのモジュール型・微分可能アストロダイナミクスライブラリ",
+   "summary_ja": "astrogradは、自動微分とハードウェアアクセラレーションを統合したPython製アストロダイナミクスライブラリである。再利用可能なモジュールで構築された微分可能シミュレータを、JAXやPyTorchなどの機械学習フレームワーク上で大規模並列実行できる。また、CasADiとの連携による最適制御や、フライトプロセッサ向けの組込みコード生成にも対応する。軌道環境や剛体力学など検証済みのモジュールを備え、衛星制御設計や軌道最適化などの応用事例を提供している。",
+   "relevance": 95,
+   "relevance_reason": "微分可能シミュレータとML統合による軌道設計・最適化の高速化に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "Reachability Informed Solar Sailing in the Earth-Moon System",
+   "url": "https://arxiv.org/abs/2612.20359",
+   "summary": "The cislunar region is known to be efficiently navigable for low-thrust spacecraft, but the extent to which this generalizes to underactuated solar sail thrust is not yet well understood. We propose using reachable set contours to make comparisons between electric and solar sail propulsion, support sailcraft design trades, and identify transfer geometry. The simulated dynamics use an ephemeris Sun-Earth-Moon gravity field with attitude-constrained ideal and optical sail force models. Reachable set contours are recovered through pseudo-arclength continuation along closed extremal fibers; their enclosed areas are measured and visualized. The presented methodology explores instrumentation to extend the time horizon to the month-long synodic period, offering insights into both the global morphology of the reachable set and a variety of attainable motion archetypes contained within. The results suggest a compelling advantage for steeper admissible control angles that are often associated with smaller form-factor solar sails.",
+   "authors": [
+    "Zachary K. Funke",
+    "Marcus J. Holzinger"
+   ],
+   "published": "2026-12-15T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "地球-月系における到達可能性に基づく太陽帆航行",
+   "summary_ja": "地球-月系における低推力宇宙機の航行性について、電気推進と太陽帆推進を比較検討する。擬似弧長継続法を用いて到達可能領域の輪郭を計算し、その面積を測定・可視化することで設計トレードオフや転移幾何学を特定する手法を提案する。シナodic周期（約1ヶ月）にわたる時間軸を拡張し、到達可能領域の全体的な形態と達成可能な運動アーキタイプを分析する。結果として、小型の太陽帆に関連する急峻な許容制御角が有利であることが示唆された。",
+   "relevance": 95,
+   "relevance_reason": "シスルナ軌道設計と低推力最適化の核心を扱い、ユーザー関心と高度に一致"
+  },
   {
    "source": "arXiv",
    "title": "Unbiased First-Order Randomized Smoothing for Differentiable Simulators",
@@ -18,24 +101,11 @@
     "orbit",
     "surrogate",
     "ml"
-   ]
-  },
-  {
-   "source": "arXiv",
-   "title": "AMOCS: Amortized Optimization for Fast Covariance Steering",
-   "url": "https://arxiv.org/abs/2612.20033",
-   "summary": "This article, employing tools from amortized optimization, establishes a new framework that enables fast solution of discrete-time covariance steering problems under chance constraints. We exploit a neural network to learn the solution of a class of covariance steering problems, which are typically solved as semi-definite programs (SDPs), and provide hard guarantees for the terminal and chance constraints. Therefore, the cost of solving an SDP is effectively replaced by the substantially smaller cost of a single inference. We develop a closed-form, differentiable algorithm that modifies the feedback gains predicted by the neural network to guarantee satisfaction of the terminal covariance constraint. Moreover, we enforce the terminal mean constraints as well as the chance constraints through a convex quadratic program, which is implemented as a differentiable convex optimization layer. Compared against state-of-the art covariance steering algorithms, our framework offers orders of magnitude improvement in computation time, while incurring only minimal loss in terms of optimality. We demonstrate the proposed framework on examples of practical interest, namely path planning for quadrotor landing and spacecraft inspection maneuver control.",
-   "authors": [
-    "Dimitrios Moustroufis",
-    "Siddhartha Ganguly",
-    "Panagiotis Tsiotras"
    ],
-   "published": "2026-12-15T05:00:00+00:00",
-   "topic": "orbit",
-   "topics": [
-    "orbit",
-    "ml"
-   ]
+   "title_ja": "微分可能シミュレータのための無偏な一次ランダムスムージング",
+   "summary_ja": "非滑らかな物理モデル（硬接触やバウンスなど）における勾配計算の課題に対し、ランダムスムージングによる標準的な一次推定器が持つバイアスを理論的に解析し、これを除去する補正済み公式を導出した。不連続構造が既知の場合と未知の場合の両方に対応する、分散を大幅に低減しつつ無偏性を保つ勾配推定器を提案する。3Dメッシュの衝突検出や非滑らかな軌道最適化問題において、ゼロ次ベースラインと比較して数桁の分散低減効果を検証した。",
+   "relevance": 85,
+   "relevance_reason": "非滑らかな軌道最適化への適用と、物理シミュレーションの勾配計算効率化が関心に直結"
   },
   {
    "source": "arXiv",
@@ -56,25 +126,30 @@
    "topics": [
     "orbit",
     "llm"
-   ]
+   ],
+   "title_ja": "検索、読解、推論？マルチモーダル文書理解における動的アクション軌道最適化",
+   "summary_ja": "マルチモーダル文書理解（MDU）における長文脈処理の難題に対し、推論時のアクション軌道を最適化する学習不要フレームワーク「ATOM」を提案する。Retrieve、Read、Reason の3つのアトミックアクションを定義し、分散した証拠を統一メモリに集約することで情報散乱を抑制する。さらに、潜在信念空間で未来ステップをシミュレートするビジュアル・セマンティックルックアヘッドプランナー（VSLP）により、価値の低い経路を早期に切り捨てる。4つのベンチマークで既存手法を上回る精度を達成し、バックボーンモデル間の汎用性を示した。",
+   "relevance": 85,
+   "relevance_reason": "RAGとエージェント設計、推論高速化の核心手法であり、ユーザー関心と高度に一致"
   },
   {
    "source": "arXiv",
-   "title": "Joint Constellation Design for a Dual-Layer Orbital Data Center Providing LLM Inference Services",
-   "url": "https://arxiv.org/abs/2612.22339",
-   "summary": "An Orbital data center (ODC) has attracted increasing interest as an alternative to terrestrial computing infrastructure. A dawn-dusk sun-synchronous orbit favors solar power generation, but placing all computing satellites in a single orbital plane limits direct access from geographically dispersed ground sites. We address this limitation by jointly designing a Walker-Delta relay constellation and a single-plane computing constellation for large language model (LLM) inference. A multiobjective mixed-integer linear program formulation that couples the orbital geometry and size of both constellations with time-dependent routing and workload allocation is developed. The model assigns inference requests to available onboard processors and routes the responses back to the originating ground sites. For each candidate constellation, spacecraft mass and launch requirements have been assessed considering the impact of radiation exposure. A piecewise linear upper bound on the load-dependent delay term allows us to include processor queuing in the same formulation. The deployment cost index is minimized subject to site-specific service requirements and mean end-to-end latency constraints for various demand levels. A relaxation of the joint design problem provides a lower bound for assessing solution quality. In a one-year case study, the two-layer design served the full modeled demand while meeting the mean latency requirement. Under the baseline weights, the deployment cost index of the proposed dual-layer architecture was 37.65 percent lower than that of a Walker-Delta constellation, at the cost of a 0.154 s increase in mean end-to-end latency.",
+   "title": "Deployment and Phasing of Heliocentric Planar Flower Constellations",
+   "url": "https://arxiv.org/abs/2612.19640",
+   "summary": "In a planar heliocentric flower constellation (FC), the satellites trace a common path in a frame rotating about the Sun. Potential applications include distributed astrophysics observatories, deep-space navigation infrastructure, and interplanetary communications relay networks. In this work, we develop a new parametrization of these constellations based on semi-major axis, eccentricity, number of satellites, deployment fraction, and two integer spacing parameters. For a prescribed change in FC phase, we numerically minimize the $\\Delta V$ of a two-burn maneuver subject to bounds on transfer duration. We then formulate a mixed-integer assignment problem to select phasing maneuvers that maximize dry mass per satellite for a batched deployment strategy we call Phasing Deployment. We also develop and analyze three alternative deployment strategies: Apoapsis Deployment, Periapsis Deployment, and Direct Deployment. Using representative launch vehicle and spacecraft propulsion parameters, we compare the four strategies in terms of deployable dry mass per satellite and total deployment time for constellations with semi-major axes spanning the region between the orbits of Mercury and Jupiter. Whenever feasible in the cases examined, Direct Deployment yields a shorter constellation deployment duration than either Apoapsis or Periapsis Deployment. With few launches, Apoapsis or Periapsis Deployment can deliver the greatest dry mass per satellite. With many launches, Phasing Deployment generally delivers the greatest dry mass per satellite because satellites can be released closer in phase to their assigned slots, reducing the required phasing $\\Delta V$.",
    "authors": [
-    "Hui-Cheol Yua",
-    "Minchan Songa",
-    "Byeong-Un Job",
-    "Jaemyung Ahn"
+    "Jules P\\'enot",
+    "Hamsa Balakrishnan"
    ],
    "published": "2026-12-15T05:00:00+00:00",
    "topic": "orbit",
    "topics": [
-    "orbit",
-    "llm"
-   ]
+    "orbit"
+   ],
+   "title_ja": "太陽中心平面フラワーコンステレーションの展開とフェージング",
+   "summary_ja": "太陽中心の平面軌道上で衛星が共通のパスを描く「フラワーコンステレーション」の新しいパラメータ化手法を提案する。2回燃焼マヌーバのΔVを最小化する数値最適化と、乾燥質量を最大化する混合整数割当問題を定式化し、フェージング展開を含む4つの展開戦略を比較した。水星と木星の軌道間を想定したシミュレーションでは、直接展開が最短の展開時間を、フェージング展開が多数の打ち上げ時に最大の乾燥質量を確保できることが示された。",
+   "relevance": 85,
+   "relevance_reason": "軌道力学・軌道設計・軌道最適化の核心テーマであり、ユーザーの関心と高度に一致する。"
   },
   {
    "source": "arXiv",
@@ -90,24 +165,11 @@
    "topics": [
     "orbit",
     "ml"
-   ]
-  },
-  {
-   "source": "arXiv",
-   "title": "astrograd: a modular, differentiable astrodynamics library for massively parallel simulations and code generation",
-   "url": "https://arxiv.org/abs/2612.19054",
-   "summary": "We introduce astrograd, a Python astrodynamics library that combines automatic differentiation, hardware-accelerated parallel execution and embedded code generation with models specific to Guidance, Navigation and Control applications. The library is built around a single idea: assemble a differentiable simulator once from reusable modules, then run it unmodified across many numerical computing backends. Simulators built with astrograd can be coupled with deep-learning components and executed with massive parallelism on machine-learning frameworks such as JAX, PyTorch or TensorFlow. The same models work directly with CasADi for optimal control and estimation, or can be compiled to embedded code for flight processors. astrograd ships with validated modules for the orbital environment, rigid body dynamics, ephemerides, frame and time conversions, numerical integration and finite-state machines needed to build sophisticated spacecraft simulators for control system development and verification. astrograd is released under a permissive open-source license for the aerospace community, together with representative examples and tutorials covering hardware accelerated robust satellite control design, frequency-domain analysis, re-entry corridor analysis, uncertainty propagation, trajectory optimization and embedded code generation.",
-   "authors": [
-    "Valentin Preda",
-    "Nazar Misyats",
-    "Frederik Markus",
-    "Lorenzo Capra"
    ],
-   "published": "2026-12-15T05:00:00+00:00",
-   "topic": "orbit",
-   "topics": [
-    "orbit"
-   ]
+   "title_ja": "宇宙における3Dビームフォーミング：衛星通信のための積層型フレキシブルインテリジェントメタサーフェス",
+   "summary_ja": "低軌道衛星通信における電力効率向上を目的に、積層型フレキシブルインテリジェントメタサーフェス（SFIM）を用いた3Dビームフォーミング手法を提案する。非凸な分数最適化問題を解くため、地上側で強化学習エージェントの教師データ生成を行うオフライン段階と、機上でのリアルタイム制御を行うオンライン段階からなるハイブリッドフレームワークを構築した。オンライン段階では、オフポリシーのメタソフトマックス深層ダブル決定論的方策勾配エージェントを用い、未見の軌道パスにも迅速に適応する。シミュレーションにより、従来の手法と比較して高いエネルギー効率と低い通信電力、およびミリ秒未満の推論遅延を実現することを示した。",
+   "relevance": 45,
+   "relevance_reason": "強化学習と衛星通信の組み合わせだが、軌道力学やLLM効率化の核心とは異なる"
   },
   {
    "source": "arXiv",
@@ -123,7 +185,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "二次系の単一既約不変代数曲線上の極限環",
+   "summary_ja": "二次多項式微分方程式系において、固定された既約実不変代数曲線上には極限環が最大1つしか存在しないことを証明した。曲線の次数や幾何学的種数は任意であり、2つの極限環が存在すると仮定すると、同じ焦点を囲むことになる。コファクターと発散を用いて直線束を決定し、無限遠点での負の残差と5つの交点除数の可能性を導出した。これらの可能性は、分岐の局所方程式と実返り写像の比較、および中性周期軌道の解析によって排除された。",
+   "relevance": 10,
+   "relevance_reason": "純粋数学の微分方程式論であり、MLや軌道力学との関連性が極めて低い"
   },
   {
    "source": "arXiv",
@@ -138,22 +204,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
-  },
-  {
-   "source": "arXiv",
-   "title": "Deployment and Phasing of Heliocentric Planar Flower Constellations",
-   "url": "https://arxiv.org/abs/2612.19640",
-   "summary": "In a planar heliocentric flower constellation (FC), the satellites trace a common path in a frame rotating about the Sun. Potential applications include distributed astrophysics observatories, deep-space navigation infrastructure, and interplanetary communications relay networks. In this work, we develop a new parametrization of these constellations based on semi-major axis, eccentricity, number of satellites, deployment fraction, and two integer spacing parameters. For a prescribed change in FC phase, we numerically minimize the $\\Delta V$ of a two-burn maneuver subject to bounds on transfer duration. We then formulate a mixed-integer assignment problem to select phasing maneuvers that maximize dry mass per satellite for a batched deployment strategy we call Phasing Deployment. We also develop and analyze three alternative deployment strategies: Apoapsis Deployment, Periapsis Deployment, and Direct Deployment. Using representative launch vehicle and spacecraft propulsion parameters, we compare the four strategies in terms of deployable dry mass per satellite and total deployment time for constellations with semi-major axes spanning the region between the orbits of Mercury and Jupiter. Whenever feasible in the cases examined, Direct Deployment yields a shorter constellation deployment duration than either Apoapsis or Periapsis Deployment. With few launches, Apoapsis or Periapsis Deployment can deliver the greatest dry mass per satellite. With many launches, Phasing Deployment generally delivers the greatest dry mass per satellite because satellites can be released closer in phase to their assigned slots, reducing the required phasing $\\Delta V$.",
-   "authors": [
-    "Jules P\\'enot",
-    "Hamsa Balakrishnan"
    ],
-   "published": "2026-12-15T05:00:00+00:00",
-   "topic": "orbit",
-   "topics": [
-    "orbit"
-   ]
+   "title_ja": "月面のターミネーターをまたぐ電子反射バリアと、磁場幾何学による昼側での依存性",
+   "summary_ja": "本論文は、Lunar Prospector の電子反射計データを再解析し、月面の静電バリア特性を評価したものである。負二項分布の尤度と結合表面電子ビームモデルを用いることで、観測値が宇宙船電位や局所磁場幾何学に強く依存することを示した。特に昼側では、磁場が太陽風方向と交差する場合、太陽方向と整列する場合よりもバリアが深く観測される傾向が確認された。また、強磁場領域では推定値の信頼度が低下し、単純な移動障害物モデルでは観測された風速依存性を説明できないことが判明した。",
+   "relevance": 10,
+   "relevance_reason": "宇宙物理の観測解析であり、MLや軌道設計の手法とは無関係"
   },
   {
    "source": "arXiv",
@@ -169,22 +224,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
-  },
-  {
-   "source": "arXiv",
-   "title": "Reachability Informed Solar Sailing in the Earth-Moon System",
-   "url": "https://arxiv.org/abs/2612.20359",
-   "summary": "The cislunar region is known to be efficiently navigable for low-thrust spacecraft, but the extent to which this generalizes to underactuated solar sail thrust is not yet well understood. We propose using reachable set contours to make comparisons between electric and solar sail propulsion, support sailcraft design trades, and identify transfer geometry. The simulated dynamics use an ephemeris Sun-Earth-Moon gravity field with attitude-constrained ideal and optical sail force models. Reachable set contours are recovered through pseudo-arclength continuation along closed extremal fibers; their enclosed areas are measured and visualized. The presented methodology explores instrumentation to extend the time horizon to the month-long synodic period, offering insights into both the global morphology of the reachable set and a variety of attainable motion archetypes contained within. The results suggest a compelling advantage for steeper admissible control angles that are often associated with smaller form-factor solar sails.",
-   "authors": [
-    "Zachary K. Funke",
-    "Marcus J. Holzinger"
    ],
-   "published": "2026-12-15T05:00:00+00:00",
-   "topic": "orbit",
-   "topics": [
-    "orbit"
-   ]
+   "title_ja": "ツイスト写像におけるC^2-汎型オーブリー集合",
+   "summary_ja": "本論文は、シリンダー上の正確保存型ツイスト写像において、生成関数に対するC^2位相で開かつ稠密な摂動集合が存在することを証明する。この集合内の摂動に対して、任意のコホモロジー類におけるオーブリー集合が単一の双曲的周期軌道からなることを示す。これは、力学系の安定性と構造に関する理論的な結果であり、数値計算や機械学習手法の適用対象となる具体的な軌道設計問題とは直接関連しない。",
+   "relevance": 10,
+   "relevance_reason": "純粋数学的な力学系の結果であり、MLや軌道最適化への応用性が低い"
   },
   {
    "source": "arXiv",
@@ -200,7 +244,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "C^2 汎用性におけるオーブリ集合の周期性と双曲性",
+   "summary_ja": "本論文は、C^2 トネリラグランジアンにおいて、オーブリ集合が単一の双曲的周期軌道または平衡点からなるポテンシャルが C^2 位相で開かつ稠密であることを証明し、マネの予想を解決した。この結果は、時間周期的ラグランジアンや正のグローバルツイスト条件を満たすシンプレクティックツイスト写像にも拡張される。証明には、ラックス＝オレニク平均と半凹性推定を組み合わせた有限時間クロージング原理を用い、支配誤差を軌道からの距離の二乗に比例して制御する手法が採用された。これにより、任意に大きな周期を持つ周期軌道に対する安定した構造解析が可能となった。",
+   "relevance": 10,
+   "relevance_reason": "古典力学の理論的証明であり、MLや軌道設計の実務応用とは遠い"
   },
   {
    "source": "arXiv",
@@ -259,7 +307,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -275,7 +327,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -290,7 +346,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -306,7 +366,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -322,7 +386,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -337,7 +405,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -351,7 +423,11 @@
    "topic": "orbit",
    "topics": [
     "orbit"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -367,7 +443,11 @@
     "surrogate",
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -393,7 +473,11 @@
     "surrogate",
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -410,7 +494,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -430,7 +518,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -459,7 +551,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -476,7 +572,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -498,7 +598,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -517,7 +621,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -534,7 +642,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -550,7 +662,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -566,7 +682,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -582,7 +702,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -601,7 +725,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -622,7 +750,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -652,7 +784,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -668,7 +804,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -684,7 +824,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -703,7 +847,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -721,7 +869,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -736,7 +888,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -753,7 +909,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -776,7 +936,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -794,7 +958,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -811,7 +979,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -832,7 +1004,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -848,7 +1024,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -866,7 +1046,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -882,7 +1066,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -902,7 +1090,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -918,7 +1110,11 @@
    "topics": [
     "surrogate",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -934,7 +1130,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -949,7 +1149,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -969,7 +1173,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -991,7 +1199,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1006,7 +1218,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1021,7 +1237,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1037,7 +1257,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1052,7 +1276,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1068,7 +1296,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1083,7 +1315,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1109,7 +1345,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1130,7 +1370,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1151,7 +1395,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1170,7 +1418,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1190,7 +1442,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1206,7 +1462,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1224,7 +1484,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1242,7 +1506,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1261,7 +1529,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1284,7 +1556,11 @@
    "topics": [
     "llm",
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1298,7 +1574,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1327,7 +1607,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1344,7 +1628,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1358,7 +1646,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1376,7 +1668,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1393,7 +1689,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1408,7 +1708,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1429,7 +1733,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1449,7 +1757,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1464,7 +1776,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1479,7 +1795,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1499,7 +1819,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1518,7 +1842,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1533,7 +1861,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1549,7 +1881,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1565,7 +1901,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1583,7 +1923,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1599,7 +1943,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1616,7 +1964,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   },
   {
    "source": "arXiv",
@@ -1632,7 +1984,11 @@
    "topic": "ml",
    "topics": [
     "ml"
-   ]
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
   }
  ],
  "news": [
