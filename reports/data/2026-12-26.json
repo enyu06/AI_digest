@@ -1,0 +1,1475 @@
+{
+ "enriched": true,
+ "papers": [
+  {
+   "source": "arXiv",
+   "title": "Scenario-Based Stochastic Optimal Control of Low-Thrust Trajectories Against Multiple Missed-Thrust Events",
+   "url": "https://arxiv.org/abs/2612.39842",
+   "summary": "Missed-thrust events caused by spacecraft safe mode occur at random times and can degrade the trajectory or lead to mission failure. Conventional designs rely on the designer's experience to anticipate the missed thrust and tend to produce conservative margins. Existing optimal control methods avoid the combinatorial explosion of MTE scenarios only by considering a single MTE or by assuming linear dynamics and a Gaussian state distribution. This paper proposed new algorithms for stochastic optimal control of low-thrust trajectories with multiple missed-thrust events by modeling the safe mode as a two-state Markov jump process. The formulation embeds the resampling of representative states by arbitrary polynomial chaos into the dynamics. The method handles any number of missed thrust events and generates robust trajectories without designer-specified predictions. A double-integrator problem and a planar Earth-Mars transfer problem show that the method automatically introduces robustness margins. Monte Carlo simulations show that the method is more robust and optimal than the duty cycle and the forced coast.",
+   "authors": [
+    "Masato Shibukawa",
+    "Shinsuke Koyama",
+    "Naoya Ozaki"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit",
+    "ml"
+   ],
+   "title_ja": "複数回の推力喪失イベントに対する低推力軌道のシナリオベース確率的最適制御",
+   "summary_ja": "宇宙機の安全モードによるランダムな推力喪失（MTE）を2状態マルコフジャンプ過程としてモデル化し、低推力軌道の確率的最適制御手法を提案する。任意の多項式カオスを用いた代表状態のリサンプリングをダイナミクスに埋め込むことで、MTEの回数を問わず頑健な軌道を生成可能にする。二重積分器問題と平面地球-火星遷移問題において、設計者の予測不要で自動的に頑健性マージンが導入されることを示した。モンテカルロシミュレーションにより、従来のデューティサイクル法や強制コースト法よりも頑健かつ最適であることが確認された。",
+   "relevance": 95,
+   "relevance_reason": "低推力軌道設計と確率的最適制御の組み合わせであり、ユーザーの関心領域に完全に一致する。"
+  },
+  {
+   "source": "arXiv",
+   "title": "Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design",
+   "url": "https://arxiv.org/abs/2612.40340",
+   "summary": "Agentic artificial intelligence (AI) offers a promising pathway to automating complex engineering workflows by translating high-level requirements into executable computational models. Its effectiveness, however, often depends on human-curated workflows and rules that encode substantial domain expertise. This paper casts the automated acquisition of such expertise for spacecraft mission design as recursive self-improvement (RSI) of agentic AI systems. We introduce a framework that converts evaluated design experience into reusable formulation knowledge by checking generated trajectories against mission requirements and distilling failures into concise rules that guide subsequent designs. Evaluation on rendezvous requests spanning geometric, operational, and maneuver constraints shows an increase of up to 87.5% in the number of held-out requests with more elaborate requirements solved, while largely preserving performance on requests with standard requirements. Ablation studies examine the effects of model capability, rule acceptance and memory mechanisms, and training-request variation, alongside the computational cost of improvement. These results highlight the potential of RSI to automate the refinement of domain knowledge within agentic AI systems, advancing spacecraft trajectory design tools that improve through accumulated mission-design experience.",
+   "authors": [
+    "Eleanor Brosius",
+    "Leonardo Liparulo",
+    "Daniele Gammelli",
+    "Marco Pavone"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "宇宙機接近軌道設計のためのエージェント型システムの再帰的自己改善",
+   "summary_ja": "本論文は、エージェント型AIを用いた宇宙機接近軌道設計の自動化において、再帰的自己改善（RSI）フレームワークを提案する。生成された軌道をミッション要件と照合し、失敗事例から簡潔なルールを抽出して再利用可能な知識として蓄積する仕組みを導入している。幾何学的・運用制約を含む多様な接近要求に対する評価では、複雑な要件を持つ未見ケースの解決率が最大87.5%向上した。また、モデル能力やルール記憶機構の影響をアブレーションスタディで検証し、計算コストとのバランスも考察している。",
+   "relevance": 95,
+   "relevance_reason": "LLMエージェントと軌道設計の融合で、ユーザーの関心領域に完全に一致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations",
+   "url": "https://arxiv.org/abs/2612.40066",
+   "summary": "Serving cost is a major factor in deploying large language models, and serving one cheaply requires choosing a cloud instance, a serving framework, a numerical precision, a degree of tensor parallelism, and many engine settings. In our measurements, the first four choices change cost by up to 4x, while tuning engine settings on a fixed stack usually changes it by only a few percent. These choices interact, and the space is large: 12,480-66,200 candidate configurations per model and precision setting after removing infeasible ones, with a single-GPU benchmark taking about half a GPU-hour. Existing tools either predict performance offline or tune one engine on hardware the user chooses. We present MARS (Model Acceleration and Recommendation Service), a system that searches all of these choices together. It ranks every candidate with a roofline model built from published hardware specifications, benchmarks a small batch on the target hardware each round, and corrects the model from the measurements. Across five LLMs, with up to four NVIDIA GPU families and two serving frameworks per model, MARS measures fewer than 0.3% of the candidates and finds configurations within about 3% of the cheapest one measured by any method. On the fixed stacks we tested, published tuners tie it, so its benefit comes from searching the stack. Against a written tuning protocol executed by an agent, its first round costs about as many GPU-hours as the entire protocol and already matches or beats it in the three settings where search costs are comparable. Overall, MARS ties the protocol in five of ten settings and costs 7-55% less in the other five; four of those gains come from selecting a different instance or tensor-parallel degree. On eight production workloads at Amazon, its recommendations reduced serving cost by a median of 20%.",
+   "authors": [
+    "Vishwanath Kumaraswamy",
+    "Rohit Saboo",
+    "Fatemeh Mansoori",
+    "Bharat Bojja",
+    "Deepak Gowda",
+    "Aditya Aggarwal",
+    "Nabeel Ahmad Khan",
+    "Prashant Chauhan",
+    "Andrei Zinovjev",
+    "Dan Liu",
+    "Shixian Cui",
+    "Abhishek Tiwary",
+    "Andrey Skripka",
+    "Abhinav Shankaranarayanan Venkataraman",
+    "Shreesha Prabhu Karkala",
+    "Laxman Muttineni",
+    "Udbhav Govil",
+    "Connor Hovanessian",
+    "Gabriele L. Norsworthy",
+    "Surya Vengadesan",
+    "Athanasios Nikolakopoulos",
+    "Vidit Bansal",
+    "Abhijit Shanbhag",
+    "Shruti Dubey",
+    "Haohang Huang",
+    "Emilio Maldonado",
+    "Venessa Tauro",
+    "Wisam Hussain",
+    "Tao Zhang",
+    "Erdinc Basci",
+    "Ido Rosen"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "llm",
+    "ml"
+   ],
+   "title_ja": "サロゲートモデルによる測定探索を用いたコスト効率の良いLLMサービング設定の最適化",
+   "summary_ja": "本論文は、LLMサービングのコスト削減を目的としたシステムMARSを提案する。クラウドインスタンス、フレームワーク、精度、テンソル並列度などの多様な設定空間を、ハードウェア仕様に基づくルーフラインモデル（サロゲート）でランキングし、少量の実測データでモデルを補正しながら探索する手法を採用した。これにより、候補の0.3%未満を実測するだけで、最安設定の約3%以内の性能を達成できることを示した。Amazonの8つの本番ワークロードにおいて、サービングコストを中央値で20%削減する効果を実証している。",
+   "relevance": 95,
+   "relevance_reason": "LLM効率化とサロゲートモデル最適化の両方に深く関連"
+  },
+  {
+   "source": "arXiv",
+   "title": "Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation",
+   "url": "https://arxiv.org/abs/2612.39875",
+   "summary": "The sparsified time-dependent Fourier neural operator (STFNO) learns the time evolution of coupled multi-field systems of partial differential equations, such as the extended-magnetohydrodynamics equations solved by the fusion code NIMROD, with one small Fourier neural operator (FNO) block per governing equation. For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number of Fourier modes and the square of the channel width. We propose two models that compress the operator of each block with a quantized tensor-train (QTT) decomposition: STFNO-QTT, which applies the QTT to the spectral weights, and ST-NO-QTT, which replaces the Fourier-space operator by a real-space kernel represented as a QTT. We compare them with STFNO-TT, which applies the tensor-train (TT) decomposition used in existing tensorized FNOs to the spectral weights of each STFNO block. For one-step prediction on a 3D NIMROD simulation, averaged over several random seeds and train/test splits, STFNO-TT is the most accurate model: its test error is 35% lower than that of the best uncompressed STFNO with 41x fewer parameters. STFNO-QTT and ST-NO-QTT are up to 85 and about 400 times smaller than the uncompressed STFNO, respectively, and remain more accurate than the trivial forecast of unchanged fields, at the cost of a lower accuracy than STFNO-TT and a higher sensitivity to the random seed.",
+   "authors": [
+    "Kevin Acosta",
+    "Yingheng Tang",
+    "Zhe Bai",
+    "Yang Liu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "3D拡張磁気流体力学シミュレーションのための量子化テンソルトレイン圧縮ニューラルオペレータ",
+   "summary_ja": "本研究では、3D拡張磁気流体力学（MHD）方程式の時間発展を学習するスパース化時間依存フーリエニューラルオペレータ（STFNO）のモデルサイズ削減を提案する。フーリエ空間の重みパラメータがモデルサイズを支配するため、量子化テンソルトレイン（QTT）分解を用いた2つの圧縮モデル（STFNO-QTT, ST-NO-QTT）を設計した。比較実験の結果、テンソルトレイン分解を用いたSTFNO-TTが最も高精度であり、非圧縮モデルより41倍少ないパラメータ数で35%低いテストエラーを示した。一方、QTTベースのモデルは最大85倍〜400倍のサイズ削減を実現しつつ、単純予測より高精度を維持するが、STFNO-TTに比べ精度が低くランダムシードへの感度が高いことが確認された。",
+   "relevance": 95,
+   "relevance_reason": "ニューラルオペレータ、量子化、物理シミュレーションの高速化という関心領域と完全に一致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Geometry Conditioning in Neural Operators through Representation Alignment",
+   "url": "https://arxiv.org/abs/2612.40622",
+   "summary": "Neural operators provide efficient surrogates for physical simulation by learning mappings from problem specifications to solution fields. However, effectively incorporating geometric information into these models often relies on specialized architectural mechanisms, tightly coupling geometry handling with the underlying operator design. In this work, we explore a different perspective: geometry can guide operator learning independently of the operator architecture. We introduce GEometry-aware Alignment of Representations (GEAR), a lightweight regularization framework that treats geometry as a relational training prior. Rather than matching representations to predefined geometric embeddings, GEAR aligns their local relations with those defined by geometry, enabling lightweight geometric guidance directly during training. To balance geometric guidance with the physical prediction objective, GEAR suppresses alignment updates that conflict with the physical prediction objective, allowing geometric structure to guide learning without over-constraining task-specific features. This decouples geometry-aware learning from architectural design and enables the same training strategy to be applied across neural operator backbones. Experiments across multiple operator architectures and simulation datasets involving varying geometries demonstrate consistent improvements in predictive performance.",
+   "authors": [
+    "Weihan Zhang",
+    "Peijia Lin",
+    "Xuan Zhao",
+    "Yuqi Chen",
+    "Jun Tao"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "表現アライメントによるニューラルオペレータの幾何条件付け",
+   "summary_ja": "ニューラルオペレータを用いた物理シミュレーションのサロゲートモデルにおいて、幾何情報とアーキテクチャの結合を解消する手法GEARを提案する。幾何構造を関係的な学習事前知識として扱い、表現の局所的な関係を幾何学的な関係とアライメントさせることで、軽量な正則化を実現する。物理予測目標と矛盾するアライメント更新を抑制することで、幾何構造が学習を導く一方でタスク固有の特徴を過剰に制約しないバランスを取る。複数のオペレータアーキテクチャとシミュレーションデータセットでの実験により、予測性能の一貫した向上を示した。",
+   "relevance": 95,
+   "relevance_reason": "ニューラルオペレータとサロゲートモデルの効率化・精度向上に直結する手法"
+  },
+  {
+   "source": "arXiv",
+   "title": "Machine learning for analog IC design: a label-free neural operator trained on electrostatic energy",
+   "url": "https://arxiv.org/abs/2612.41230",
+   "summary": "In analog integrated-circuit design, post-layout simulation decides whether a tape-out succeeds, and its credibility depends on how accurately the parasitics of the layout are captured. Especially at critical nodes storing and transferring charge, parasitic capacitance severely degrades electrical performance. Accurate extraction of parasitic capacitance relies on precise but slow field solvers, while learning-based extractors need laborious labels, give no error guarantee and lack physical constraints. When the simulation falls short, designers still revise the layout by experience, caught in a trial-and-error loop. The loop is slow not only because each step is expensive but above all because of the cross-language translation within it: the same 3D structure is described in turn by geometry, rules, electrical quantities and the engineer's experience, and every crossing costs time and information. Our idea is to remove this translation rather than speed up a single stage. We express geometry, materials and the equations of electrostatics in one language, the electrostatic energy, whose minimum gives the capacitance, and let a neural operator learn this minimization without labels, so that one energy functional serves as the training loss, the capacitance readout and the layout gradient. On the CapBench benchmark (SkyWater 130 nm, NanGate 45 nm), the operator's total-capacitance error is about 0.9%, lower than the 1.75% to 3.86% of supervised models trained on all labels and comparable to the disagreement between field solvers. Applied unchanged to unlabeled real layouts, its readout on held-out designs is only 1.3% above the same-mesh finite-element solution. Following the operator's energy gradient, the method adjusts the routing of the capacitor array in an open-source analog-to-digital converter and reduces the ratio deviation of the most significant capacitor from 0.34% to 0.08%.",
+   "authors": [
+    "Chengcheng Qian",
+    "Gang Wang",
+    "Lutianze Xu",
+    "Xue Feng"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "アナログIC設計のための機械学習：静電エネルギーで訓練されたラベルフリーのニューラルオペレータ",
+   "summary_ja": "アナログIC設計における寄生容量の抽出を高速化するため、静電エネルギーの最小化を損失関数として用いるラベルフリーのニューラルオペレータを提案する。この手法は、従来の教師あり学習と異なり、物理法則に基づいた制約を内包し、幾何学・材料・電磁気方程式を単一のエネルギー関数として統合する。CapBenchベンチマークにおいて、教師ありモデルより低い約0.9%の誤差を実現し、フィールドソルバー間の不一致レベルと同等の精度を示した。さらに、エネルギー勾配を用いた最適化により、ADC回路のコンデンサ配線調整において比率偏差を大幅に低減する実証を行った。",
+   "relevance": 95,
+   "relevance_reason": "ニューラルオペレータと物理情報学習の応用であり、サロゲートモデルの高度な事例"
+  },
+  {
+   "source": "arXiv",
+   "title": "Reversing the Matthew Split in KV Retention",
+   "url": "https://arxiv.org/abs/2612.41245",
+   "summary": "KV pairs are evicted once the cache exceeds its budget--a common practice in long-context serving. Existing compression methods default to greedy eviction on a single metric (e.g., accumulated attention). We observe that this greedy rule produces a bipolar \"Matthew split\" quality distribution: some retain or even surpass the uncompressed baseline, while others degrade significantly, so some answers markedly worsen. Motivated by this observation, we develop a training-free re-ranking post-process, named RankKV, which reallocates the host keep set using multiple criteria while retaining a minimum share of the host's attention score. RankKV balances the two poles of this Matthew split, which we attribute to the local optimum induced by single-surrogate greedy eviction. Our experimental results show that behind mainstream compressors (e.g., H2O, SnapKV), the post-process yields a positive gain across a wide range of settings. RankKV maintains the host's already-good prompts while substantially lifting the badly damaged ones. Moreover, it hot-plugs behind existing compressors at no training cost, and reverses this Matthew split. Our code is available at https://github.com/WuGL-CS/RankKV.",
+   "authors": [
+    "GuoLi Wu",
+    "Zeyi Wen"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "KVキャッシュ保持におけるマシュー効果の逆転",
+   "summary_ja": "長文脈LLMサービングにおけるKVキャッシュ圧縮で、単一指標による貪欲なエビクションが品質分布の二極化（マシュー効果）を引き起こす問題を指摘する。本研究では、学習不要な再ランキング後処理手法RankKVを提案し、複数基準を用いてホストの保持セットを再配分することで、劣化したケースの性能を大幅に向上させる。既存の圧縮手法（H2O, SnapKV等）にプラグインとして適用可能であり、広範な設定で正の性能向上を実証した。",
+   "relevance": 95,
+   "relevance_reason": "LLM推論高速化・KVキャッシュ最適化の核心手法であり、実務応用性が高い"
+  },
+  {
+   "source": "arXiv",
+   "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+   "url": "https://arxiv.org/abs/2612.41307",
+   "summary": "Scientific inverse problems often require repeated evaluations of high-dimensional PDE forward models, motivating neural surrogates as efficient alternatives to accurate numerical solvers. However, even when a surrogate closely approximates a numerical solver in $L^2$, using it as the forward model can yield highly inaccurate parameter estimates. Here, we study gradient-based minimization of observation error for parameter inversion and propose training neural surrogates using the leading eigenvectors of an amortized Fisher information matrix. The resulting Fisher-informed Neural Operator (FINO) is a derivative-informed neural operator that learns the forward model Jacobian only along directions relevant to maximum likelihood optimization. For computational efficiency, FINO uses randomized SVD to obtain an amortized set of Fisher-information eigenvectors. Our theoretical analysis relates Fisher directions to maximum-likelihood estimate recovery and characterizes how the effective rank of the inverse problem Jacobian enters through spectral truncation and conditioning. We evaluate FINO across seven inverse problems spanning Darcy flow, Navier--Stokes at different Reynolds numbers, Burgers at multiple grid resolutions, and seismic imaging. The results highlight the value of derivative supervision at high effective Fisher rank, where inverse sensitivity spans many parameter directions. On Navier--Stokes at $Re=100$, FINO reduces mean parameter RMSE by $42.8\\%$ relative to FNO trained only with $L^2$ and achieves lower RMSE than all five baselines. Controlled spectral decay experiments support this mechanism, while training set sweeps show that informative supervision directions enable better recovery from fewer training examples. The additional offline cost can be spread across repeated inversions.",
+   "authors": [
+    "Jeongjin Park",
+    "Grant Bruer",
+    "Huseyin Tuna Erdinc",
+    "Richard Rex Arockiasamy",
+    "Nisha Chandramoorthy",
+    "Felix Herrmann"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "PDE制約逆問題のためのフィッシャー情報に基づくニューラルオペレータ",
+   "summary_ja": "本研究は、偏微分方程式（PDE）逆問題におけるパラメータ推定精度を向上させるための新しいサロゲートモデル「FINO」を提案する。従来のL2ノルム最小化のみでは不十分な場合があるため、フィッシャー情報行列の主要な固有ベクトルを用いて、最大尤度推定に関連する方向のヤコビアンを学習させる。ランダム化SVDにより計算効率を確保しつつ、理論的にフィッシャー方向と推定回復の関係を分析した。ダarcy流やNavier-Stokes流など7つの逆問題で評価し、特に高次元感度を持つNavier-Stokes（Re=100）において、既存手法比で平均パラメータRMSEを42.8%低減する成果を示した。",
+   "relevance": 95,
+   "relevance_reason": "ニューラルオペレータと物理情報モデルの応用で、ユーザー関心と高度に一致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference",
+   "url": "https://arxiv.org/abs/2612.40067",
+   "summary": "Long-context language-model inference is increasingly limited by the bandwidth and capacity required for the key-value (KV) cache. Many sparse-attention methods rely on the current query to determine which keys to fetch, placing selection on the critical path of attention. We present Predictive Sparse Attention (PSA), a post-training method that predicts which keys to fetch before the query is available. PSA uses the pre-softmax attention scores of one layer to predict those of the next, allowing the GPU to prefetch selected keys from host memory while the previous layer is still executing. Small predictors trained on 16K-token windows generalize to contexts of up to 128K tokens without changing the language model's weights. On Gemma 4 31B at a 32K context on one H100, PSA with the KV cache in host memory achieves $1.6\\times$ the best decoding throughput of dense attention with the cache in GPU memory, while keeping average scores on RULER and HELMET within 1.2 points of dense attention.",
+   "authors": [
+    "Mitchell Fream",
+    "Sun A Cho",
+    "Nathan Beckmann",
+    "Brandon Lucia"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "クエリより先にキー：長文脈LLM推論におけるキー重要度の予測",
+   "summary_ja": "長文脈LLM推論におけるKVキャッシュの帯域幅ボトルネックを解決するため、クエリ到着前に取得すべきキーを予測する「予測的スパースアテンション（PSA）」を提案する。前層のソフトマックス前アテンションスコアを用いて次層のスコアを予測し、GPUが前層を実行中にホストメモリからキーをプリフェッチする仕組みを実現した。16Kトークン窓で訓練した小さな予測器が128Kトークンまで汎化し、モデル重みの変更なしで動作する。Gemma 4 31Bにおいて、GPUメモリ上のKVキャッシュを用いた密集アテンションの最高デコードスループットを1.6倍に向上させつつ、RULERやHELMETでの精度劣化を1.2点以内に抑えた。",
+   "relevance": 95,
+   "relevance_reason": "LLM推論高速化とKVキャッシュ最適化の核心手法であり、ユーザーの関心と高度に一致する。"
+  },
+  {
+   "source": "arXiv",
+   "title": "GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs",
+   "url": "https://arxiv.org/abs/2612.40315",
+   "summary": "Diffusion language models denoise a whole canvas of positions at once, and the largest open ones are mixture-of-experts, which puts almost all of their weight in the expert tensors. In DiffusionGemma-26B-A4B they hold 90.4% of the text parameters and 45.7 of its 50.5 GB, so the experts are the memory bottleneck and thus quantising them is critical for model compression. That compression pays off up to a certain point. A roofline over the positions a denoising step presents bounds the width worth quantising to, since below it smaller tensors give no further speedup. For this model the bound is 2.07 bits, 26x higher than for an autoregressive decode, so what a diffusion MoE needs is a good two-bit quantiser. Our main finding is that those two bits should not be allocated evenly, because the two matrices of a GLU expert read opposite activation geometry. gate_up reads a subspace shared by every expert in its layer, while down_proj reads one private to each expert, overlapping no more than unrelated random subspaces do. The GLU causes this and not the router, and the same split appears in an autoregressive MoE. Shared structure is stored once per layer and private structure once per expert, so a private direction takes three times the bits of a shared one. We thus propose GLUQuant, which gives each matrix the basis its own geometry calls for and codes the residual with an E8 nested lattice that carries no side information at all. At 2.02 bits and without fine-tuning it compresses the experts 7.91x, brings the model to 10.6 GB, and runs the expert path 1.76x faster than bf16. It beats 2-bit GPTQ and expert-level mixed precision on all 8 tasks we score and a distillation-free QuIP# on 6, at fewer bits than any of them. On GSM8K it stays within 0.9% of dense. The format stores no calibrated state, so swapping the calibration corpus moves it 0.15 points where GPTQ moves 11.15.",
+   "authors": [
+    "Honjar Xing"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "GLUQuant: 専門家の活性化幾何学を活用した2ビット拡散MoE",
+   "summary_ja": "拡散型言語モデルにおけるMixture-of-Experts (MoE) のメモリボトルネックを解消するため、GLU構造の活性化幾何学に基づいた2ビット量子化手法GLUQuantを提案する。ゲートアップ行列とダウンプロジェクション行列が異なるサブスペース構造を持つことを発見し、共有構造と固有構造に応じてビット配分を最適化した。E8ネスト格子を用いた符号化により、微調整なしで7.91倍の圧縮率と1.76倍の推論高速化を実現し、GPTQやQuIP#などの既存手法を上回る性能を示した。",
+   "relevance": 95,
+   "relevance_reason": "LLMの量子化・推論高速化という関心領域に直接該当する高関連論文"
+  },
+  {
+   "source": "arXiv",
+   "title": "Metastable dynamics of space debris from spectral analysis of transfer operators: a preliminary study",
+   "url": "https://arxiv.org/abs/2612.40472",
+   "summary": "In recent years, techniques from ergodic theory have been successfully applied to investigate a wide range of real-world phenomena. In this work, we begin to explore how the spectral properties of transfer operators can provide information on the statistical properties of the dynamics of space debris. We study the motion of an ensemble of debris by a first-return map defined on a spherical section centred on the Earth. The corresponding transfer operator is approximated by a finite-dimensional Markov chain defined on a partition of this sphere. The spectral properties of the corresponding stochastic matrix allow us to detect substructures in the section, such as subsets that are nearly invariant under several iterates of the map (almost-invariant sets). This approach, tested here on a simple model of a set of space debris in the Medium-Earth Orbit (MEO) region subject to the Earth's gravitational field and oblateness, can be easily generalised to more complex force fields in order to get relevant information on the dynamics and management of debris (e.g. graveyard orbits).",
+   "authors": [
+    "Anna Maria Cherubini",
+    "Riccardo De Pascalis",
+    "Gary Froyland"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "移転演算子のスペクトル解析による宇宙デブリのメタスタブルダイナミクス：予備研究",
+   "summary_ja": "エルゴード理論の手法を用い、移転演算子のスペクトル特性から宇宙デブリの統計的動態を解析する予備研究である。地球中心の球面切片上で定義された初回帰写像に対し、有限次元マルコフ連鎖で移転演算子を近似し、確率行列のスペクトル解析を通じてほぼ不変集合などのサブ構造を検出する手法を提案する。中地球軌道（MEO）領域の簡易モデルで検証し、より複雑な力場や墓地軌道などのデブリ管理への応用可能性を示唆している。",
+   "relevance": 85,
+   "relevance_reason": "軌道力学と数学的手法の融合であり、デブリ動態解析に直結する"
+  },
+  {
+   "source": "arXiv",
+   "title": "OOCO: Objective-Oriented Content Optimization on Discrete Symbolic Manifolds",
+   "url": "https://arxiv.org/abs/2612.39938",
+   "summary": "We reframe controllable text revision as Objective-Oriented Content Optimization, a constrained stochastic optimization problem over a discrete sequence space. Given a source text and context, we maximize expected reader behavioral utility subject to semantic fidelity and perplexity constraints. To bypass non-differentiable token spaces, we compute directional derivatives of a surrogate objective function in continuous embedding space, decoupling gradient evaluation from sequence generation. We propose two gradient-guided search frameworks to map continuous ascent directions onto discrete transformation operators: Gradient-to-Strategy Mapping, which projects continuous derivatives via cosine alignment or a trained classifier, and Gradient-Guided Empirical Search, which scouts latent continuous trajectories to prune the operator space prior to local search. Evaluations on news virality and email engagement benchmarks demonstrate that gradient projection yields up to a 98.1 percent mean reward increase with competitive transfer to independent evaluators. Furthermore, hybrid trajectory scouting achieves competitive convergence while reducing empirical sample complexity by over thirtyfold compared to prompt-space optimization baselines.",
+   "authors": [
+    "Amirfarrokh Iranitalab",
+    "Emily Chen",
+    "Yao Zhang",
+    "Neil Kumar",
+    "Swapnil Shinde",
+    "Pranab Mohanty"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "llm",
+    "ml"
+   ],
+   "title_ja": "OOCO: 離散シンボリック多様体における目的志向型コンテンツ最適化",
+   "summary_ja": "制御可能なテキスト修正を、離散シーケンス空間上の制約付き確率最適化問題として再定式化する。非微分可能なトークン空間を回避するため、連続埋め込み空間内でサロゲート目的関数の方向微分を計算し、勾配評価とシーケンス生成を分離する。連続アセント方向を離散変換オペレータへ写像する2つの勾配誘導探索フレームワークを提案し、ニュースのバイラル性やメールエンゲージメントのベンチマークで有効性を示した。プロンプト空間最適化ベースラインと比較し、経験的サンプル複雑さを30倍以上削減しつつ競争力のある収束を実現した。",
+   "relevance": 85,
+   "relevance_reason": "サロゲートモデルと勾配誘導最適化の組み合わせが関心に合致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions",
+   "url": "https://arxiv.org/abs/2612.39812",
+   "summary": "Diffusion MRI (dMRI) is a critical non-invasive technique for characterizing white matter integrity. Predicting high angular resolution fiber orientation distribution (FOD) is crucial in clinical practice. Existing learning-based methods enable such FOD angular super resolution task but ignore the spherical-native geometry of FOD. To address this, we first reformulate FOD angular super resolution as a spherical operator learning problem, rather than conventional FOD regression. Based on this, we propose Neural Fiber Operator (NFO), a novel antipodal-symmetry-based neural operator, which efficiently learns the solution operator from FOD while preserving the antipodal symmetry of FOD. To exploit NFO, we design NFONet, a patch-based neural operator model for whole-brain or partial-brain FOD modeling. Extensive experiments are conducted on three complementary diffusion MRI datasets covering in-domain reconstruction, zero-shot generalization to independent cohorts and acquisition protocols, and ex-vivo biological validation. NFO consistently achieves state-of-the-art performance and {a favorable accuracy-efficiency trade-off}. More importantly, NFO demonstrates robust generalization across progressively increasing distribution shifts, suggesting that the learned operator captures intrinsic properties of FOD angular super resolution. These results establish NFO as a principled framework for dMRI reconstruction and FOD modeling, and suggest that learning physically consistent solution operators provides a natural formulation for brain structure. The code is publicly available at: https://github.com/haot2025/NFO.",
+   "authors": [
+    "Hao Tang",
+    "Haochang Zhu",
+    "Jianwei Chen",
+    "Chao Li"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "ニューラルファイバーオペレータ：対極対称球面ファイバー関数上の学習",
+   "summary_ja": "拡散MRIにおける繊維配向分布（FOD）の角分解能向上を、従来の回帰問題ではなく球面オペレータ学習問題として定式化する。対極対称性を保持するニューラルオペレータ「NFO」を提案し、脳全体または部分のFODモデリングに適用する。3つのデータセットを用いた実験により、ドメイン内再構成、ゼロショット汎化、体外生物学的検証において最先端の性能と精度・効率のトレードオフを示した。物理的に整合した解オペレータの学習が、FODの固有特性を捉え、分布シフトに対して頑健な汎化性能を発揮することを示す。",
+   "relevance": 85,
+   "relevance_reason": "ニューラルオペレータと物理情報（対称性）の組み合わせが関心に一致"
+  },
+  {
+   "source": "arXiv",
+   "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
+   "url": "https://arxiv.org/abs/2612.39837",
+   "summary": "The composites community is increasingly exploring large language model-assisted knowledge retrieval and agentic simulations, yet much of its data is subject to ITAR/EAR, limiting the use of cloud-based models. We hypothesize that the community can derive most of its agentic value from physics rather than from model scale, and we test this by presenting MateriAl, a virtual characterization engineer for short fiber-reinforced composites. MateriAl pairs a locally deployed mixture-of-experts language model with differentiable micromechanics surrogates, a staged physics-constrained inverse solver, and a Fisher Information Matrix-based identifiability analysis. The language model only selects tools and reports results, while all scientific inference is carried out by the physics layer. MateriAl takes in limited experimental data, estimates the missing microstructural and material properties, recommends the next best experiment, and stores every value with provenance metadata in a traceable material card, with no external API calls. Across forward and inverse benchmarks, MateriAl achieved 100 percent tool routing accuracy, with mean absolute percentage errors of 0.18 percent for forward predictions and below 0.42 percent for well-posed inverse problems, and it correctly flagged ambiguous and under-determined inputs. Transferring a material card between two printing systems predicted independently measured thermal expansion coefficients with errors of 12.8 to 22.4 percent. These results show that when the scientific capability of an engineering agent resides in its physics layer, a small, locally deployable language model is sufficient to operate it. We call this automation intelligence: the intelligence is offloaded to decades of physics-based research rather than to the size of frontier models.",
+   "authors": [
+    "Akshay J. Thomas",
+    "Eduardo Barocio"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "llm"
+   ],
+   "title_ja": "MateriAl: 短繊維強化複合材料のための仮想特性評価エンジニア",
+   "summary_ja": "本論文は、短繊維強化複合材料の特性評価を支援するエージェントシステム「MateriAl」を提案する。ローカル展開可能なMixture-of-Experts型LLMと、微視力学に基づく微分可能サロゲートモデル、物理制約付き逆問題ソルバを組み合わせることで、外部APIに依存しない自律的な実験設計と物性推定を実現した。LLMはツール選択と結果報告のみを行い、科学的推論は物理層が担うことで、高精度な予測と曖昧な入力の検出に成功した。この「自動化インテリジェンス」のアプローチにより、大規模モデルではなく物理モデルの知見を活用した効率的なエージェント設計を示している。",
+   "relevance": 85,
+   "relevance_reason": "LLMエージェント設計とサロゲートモデルの統合が関心に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "Universal Differential Equations for Hybrid Modeling in Process Systems Engineering: Concepts and Case Studies",
+   "url": "https://arxiv.org/abs/2612.39845",
+   "summary": "Process Systems Engineering (PSE) increasingly requires models that combine physical consistency with data-driven flexibility. This chapter reviews Universal Differential Equations (UDEs) as a hybrid-modeling framework in which trainable functions are embedded directly into differential-equation models while the trusted mechanistic structure is retained. The chapter first positions UDEs within the broader landscape of hybrid models used in PSE, emphasizing their natural connection to serial hybrid formulations. It then introduces the UDE concept, highlights its distinction from related approaches such as purely black-box models and physics-informed neural networks, and discusses key numerical and practical aspects, including model construction, training through differential-equation solvers, sensitivity analysis, and extrapolation behavior. Representative applications are discussed across adsorption and chromatography, crystallization and dissolution, and oil and gas production systems, showing that the relevance of UDEs is methodological rather than sector-specific. Overall, this chapter adopts the view that UDEs are particularly well suited to problems in which the governing dynamic structure is known, but key constitutive, kinetic, or algebraic relations cannot be reliably specified. The UDE-based hybrid modeling approach has proven to be an efficient and flexible methodology in these cases, with strong potential for a wide range of PSE tasks. In such settings, they provide a promising route to hybrid models that are physically meaningful, numerically tractable, and suitable for simulation, optimization, and control.",
+   "authors": [
+    "Fernando Arrais Romero Dias Lima",
+    "Marcellus G. F. de Moraes",
+    "M. Enis Leblebici",
+    "Christopher Rackauckas",
+    "Idelfonso B. R. Nogueira",
+    "Argimiro R. Secchi",
+    "Mauricio B. de Souza Jr"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "プロセスシステム工学におけるハイブリッドモデリングのための汎用微分方程式：概念とケーススタディ",
+   "summary_ja": "本論文は、物理的整合性とデータ駆動型の柔軟性を両立させるハイブリッドモデリング手法として、汎用微分方程式（UDE）をレビューする。学習可能な関数を微分方程式モデルに直接埋め込むことで、信頼できる機構構造を維持しつつ、構成関係や動力学が不明確な部分をデータで補完する。純粋なブラックボックスモデルや物理情報ニューラルネット（PINN）との違い、数値解法、感度分析、外挿挙動などの実務的な側面を議論する。吸着・結晶化・石油ガス生産などの多様な分野での適用例を通じて、既知の動的構造を持つが局所的な関係式が特定困難な問題に対する効率的なシミュレーション・最適化・制御手法として、UDEの汎用性と有効性を示す。",
+   "relevance": 85,
+   "relevance_reason": "物理情報ニューラルネットやサロゲートモデルの上位概念であり、最適化・制御への応用が関心に合致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Trustworthy Agentic AI for High-fidelity Multidisciplinary Design Optimization of Aircraft",
+   "url": "https://arxiv.org/abs/2612.39850",
+   "summary": "This paper proposes a trustworthy agentic AI framework that bounds agent behavior through four principles: narrowly scoped agents for specific design tasks, strictly constrained agent actions, robust review and correction mechanisms, and fully transparent and reproducible workflows. The proposed framework enables end-to-end agentic design workflows that are initiated by user prompts and autonomously execute geometry modification, mesh generation, numerical simulation, optimization, and post-processing. The agent achieves near-100\\% success rates in reproducibility and reliability tests, and its performance is insensitive to the LLM provider and version, with comparable reliability attained even by locally hosted LLMs. Other salient features include compatibility with remote computing environments, interactive visualization without transferring simulation data, extensibility to proprietary or in-house tools and applications, expert-guided design reasoning, and low LLM costs (only a few cents per task). The framework is demonstrated on a broad range of agent-automated analysis, design, and optimization tasks involving airfoils, wings, and customized full aircraft configurations. More advanced reasoning capabilities include mesh sensitivity analysis with experimental validation, rapid analysis of design tradeoffs, adaptive generation of surrogate-model training data, assessment of geometry parameterization complexity, and verification of optimized designs with refined meshes. The proposed framework is publicly available and lays the foundation for transforming next-generation aircraft design workflows through reliable, scalable, and autonomous AI agents.",
+   "authors": [
+    "Ping He",
+    "Lean Fang",
+    "Jiawei Chen",
+    "Seth Zoppelt",
+    "Christian Psenica"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "llm"
+   ],
+   "title_ja": "航空機の高精度多分野設計最適化のための信頼できるエージェント型AI",
+   "summary_ja": "本論文は、LLMベースのエージェントの行動を4つの原則で制約し、信頼性を確保するフレームワークを提案する。この枠組みにより、ユーザーのプロンプトから幾何学変更、メッシュ生成、数値シミュレーション、最適化までを自律的に実行できる。再現性テストでほぼ100%の成功率を示し、LLMのバージョンやプロバイダに依存しない頑健性を有する。さらに、サロゲートモデルの訓練データ生成や設計トレードオフの迅速な分析など、高度な推論能力も実証されている。",
+   "relevance": 85,
+   "relevance_reason": "LLMエージェント設計とサロゲートモデル活用が両立し、効率化に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
+   "url": "https://arxiv.org/abs/2612.39999",
+   "summary": "Robot policies are often improved through hill climbing, an iterative process of collecting new demonstration data, updating the policy, and evaluating it. Each hill-climbing step typically has a limited collection budget, and some demonstrations cost substantially more to obtain than others. Collecting data uniformly across available demonstration sources can be inefficient. Sources may differ in task type, demonstrator proficiency, or collection environment (simulation vs. real world). Tasks may improve at different rates and plateau at different performance levels, while demonstration sources vary in their collection costs and learning benefits. We study how to allocate each hill-climbing step's budget to collect a mixture of demonstrations from available sources so that a single policy meets all task-specific success targets at the lowest cumulative collection cost. We propose Budget-Aware Adaptive Data Mixture (BudgetMix), which uses a surrogate model to actively predict how candidate demonstration mixtures affect success rates across tasks. BudgetMix uses these predictions and source-specific collection costs to adapt the demonstration mixture over successive hill-climbing steps under a per-step budget constraint, updating the surrogate as changes in task success rates become observable. Across five simulated settings and a physical Unitree G1 humanoid, experiments with behavioral cloning policies, diffusion policies, and vision-language-action (VLA) models show that BudgetMix reduces cumulative data collection cost by up to half while meeting all task success targets.",
+   "authors": [
+    "Xinyuan Liu",
+    "Ransalu Senanayake"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "次に何を収集すべきか？ポリシーヒルクライミングにおける予算考慮型データ混合配分",
+   "summary_ja": "ロボットポリシーの改善において、限られた収集予算内で最も効率的なデモデータ混合比を決定する手法BudgetMixを提案する。サロゲートモデルを用いて候補となるデータ混合がタスク成功率に与える影響を予測し、収集コストと学習効果を考慮して予算制約下で混合比を適応的に調整する。シミュレーション環境およびUnitree G1ヒューマノイドを用いた実験では、行動クローニングや拡散モデルなど多様なポリシーにおいて、全タスクの目標達成を維持しつつ累積データ収集コストを最大で半減させることを示した。",
+   "relevance": 85,
+   "relevance_reason": "サロゲートモデルと予算最適化の組み合わせが関心に合致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Learning Optimal Transfer Paths for Gradual Domain Adaptation via Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.40257",
+   "summary": "Selecting an optimal transfer path, defined by which intermediate domains to visit and in what order, is crucial yet underexplored in Gradual Domain Adaptation (GDA), as it strongly influences stability, efficiency, and final accuracy. Prior works typically fix both the number and the ordering of domains, leading to a tradeoff between adaptation efficiency and cumulative error. To address this limitation, we formulate path learning as a sequential decision problem and propose a reinforcement learning (RL) framework that dynamically selects intermediate domains during training. Our method uses an unsupervised surrogate reward based on Wasserstein distances between disentangled latent embeddings, enabling policy learning without target labels. We estimate the optimal number of intermediate domains via inter-domain Wasserstein distances and encode this estimate as a reward prior, discouraging both overly sparse and overly dense paths. A continuous self-training mechanism further refines the model on each selected domain, jointly improving path quality and predictive performance. Extensive experiments on both a simple dataset (Rotated MNIST) and two real-world benchmarks (ADNI for medical imaging and a battery capacity dataset) show consistent gains over GDA baselines. Across classification and regression tasks, our method attains high predictive accuracy and yields compact, effective transfer paths, indicating that path-aware RL improves continuous adaptation.",
+   "authors": [
+    "Hanbing Liu",
+    "Huaze Tang",
+    "Yansong Du",
+    "Xun Guan",
+    "Yang Cao",
+    "Xuan Zhang",
+    "Jian Song",
+    "Xiao-Ping Zhang",
+    "Yang Li"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "強化学習による段階的ドメイン適応における最適転送パスの学習",
+   "summary_ja": "段階的ドメイン適応（GDA）において、中間ドメインの選択順序が適応効率と精度に大きく影響することを指摘し、このパス選択を逐次決定問題として定式化する。教師なしのサロゲート報酬として潜在埋め込み間のワッサーシュタイン距離を用い、ターゲットラベルなしで強化学習（RL）ポリシーを学習する手法を提案する。ドメイン間の距離に基づき最適な中間ドメイン数を推定し、報酬の事前情報として活用することで、過剰に疎かまたは密なパスを抑制する。Rotated MNISTや医療画像データセットなどの実験で、既存のGDAベースラインを上回る予測精度とコンパクトな転送パスを実現したことを示す。",
+   "relevance": 85,
+   "relevance_reason": "強化学習とサロゲート報酬の活用が関心に合致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Stochastic variance reduction methods for bilevel learning in inverse problems",
+   "url": "https://arxiv.org/abs/2612.40397",
+   "summary": "We study the data-driven selection of regularization parameters in variational methods for inverse problems, formulated as a finite-sum bilevel optimization problem. The upper-level loss is defined only implicitly through the reconstruction operator, and is in general neither smooth nor convex. We propose two variance-reduced zeroth-order proximal methods, BiLZOSVRG and BiLZOSPIDER, which use only function values, each requiring one possibly inexact lower-level reconstruction, and need neither hypergradients nor differentiability of the reconstruction operator. Assuming only Lipschitz continuity of the component losses, we derive explicit parameter choices and non-asymptotic complexity bounds, first for a smoothed surrogate and then, after a single proximal postprocessing step, for a composite Goldstein stationarity measure of the original problem. We show that these bounds are preserved up to constants under inexact, possibly biased, lower-level solutions of controlled accuracy, and give computable stopping criteria for strongly convex lower-level problems. Numerical experiments on a bilevel ridge problem and on source inversion for the Laplace equation show that, for a smooth upper-level loss, both methods reach substantially higher accuracy than tuned zeroth-order stochastic gradient descent within the same budget of lower-level solves. For a nonsmooth loss, the SVRG variant retains an advantage, whereas the recursive variant does not.",
+   "authors": [
+    "Andrea Ebener",
+    "Mathias Staudigl",
+    "Quoc Tran-Dinh",
+    "Simon Wei{\\ss}mann"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "逆問題における二層学習のための確率分散低減手法",
+   "summary_ja": "逆問題における正則化パラメータのデータ駆動型選択を、有限和の二層最適化問題として定式化し、ゼロ次近接法に基づく分散低減手法（BiLZOSVRG, BiLZOSPIDER）を提案する。本手法は再構成演算子の微分可能性やハイパーグラデーションを必要とせず、関数値のみを用いて非漸近的複雑度境界を導出する。ラプラス方程式のソース逆転などの数値実験により、従来のゼロ次確率勾配法と比較して、同じ計算予算内でより高い精度を達成することを示した。",
+   "relevance": 85,
+   "relevance_reason": "逆問題の最適化とサロゲートモデル構築に直結する高度なML手法"
+  },
+  {
+   "source": "arXiv",
+   "title": "Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design",
+   "url": "https://arxiv.org/abs/2612.41079",
+   "summary": "Surrogate models replace expensive simulations in electric motor design, making their predictive uncertainty a reliability concern. This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration. For locally adaptive intervals, nonconformity scores are normalized by either the GP predictive standard deviation or a learned scale function trained on nested cross-validation residuals. The coverage guarantee holds for hyperparameters estimated either independently of the training data, which enables closed-form fold-out expressions but reserves part of the data for tuning, or per fold, which is tractable only for CV+ with few folds. We prove that, for independently estimated hyperparameters and studentized residuals, jackknife+ coincides with full conformal prediction, improving its coverage guarantee. Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover. Given a few hundred training designs and refitted hyperparameters, the learned scale function yields substantially more efficient intervals and improved local coverage. In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.",
+   "authors": [
+    "Dimitrios Loukrezis"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate",
+    "ml"
+   ],
+   "title_ja": "信頼性の高いデータ駆動型電動機設計のための、局所適応予測区間を備えたクロスコンフォーマルガウス過程回帰",
+   "summary_ja": "電動機設計におけるサロゲートモデルの予測不確実性を扱い、ガウス過程（GP）回帰とクロスコンフォーマル予測（CV+法）を組み合わせる手法を提案する。分布に依存しない有限サンプルのカバレッジ保証を維持しつつ、GPの予測標準偏差や学習済みスケール関数を用いて局所適応的な予測区間を構築する。独立に推定されたハイパーパラメータと学生化残差において、ジャックナイフ+が完全コンフォーマル予測と一致することを証明し、カバレッジ保証を向上させる。牽引用モーターの設計スクリーニングへの適用により、GPの信頼区間がカバレッジ不足を示すのに対し、本手法は目標カバレッジを達成し、誤った採用や未決定設計を削減する効果を実証した。",
+   "relevance": 85,
+   "relevance_reason": "ガウス過程とサロゲートモデルの信頼性評価に直結する高度な手法"
+  },
+  {
+   "source": "arXiv",
+   "title": "Physics-informed Anomaly Detection for Unmanned Aerial Vehicles",
+   "url": "https://arxiv.org/abs/2612.40285",
+   "summary": "The secure operation of Unmanned Aerial Vehicle (UAV) systems requires assurance of safety and reliability. However, their security aspect can be challenged by various unexpected anomalies, which can significantly compromise a UAV's performance or lead to catastrophic failures. The UAV's runtime safety assurance in dynamic environments remains an open problem. To address this challenge, we propose a novel physics-informed anomaly detection framework called Physics-informed Prediction for Detection (PIPD) and instantiate the framework into two specific models, PIPD$_{\\text{all}}$ and PIPD$_{\\text{res}}$. The proposed framework efficiently integrates the knowledge of physical dynamics into a deep anomaly detection model, exhibiting significantly better detection accuracies and a superior generalization ability to unseen anomalies. Unlike typical physics-informed frameworks, which often sharpen the loss landscape, our framework further smoothens it, thereby facilitating an efficient training process. We validate our framework using emulated Global Navigation Satellite System (GNSS) spoofing attacks with linear and sinusoidal profiles, which are covered under different noise levels. The simulation results present a performance improvement of up to 17.77% in the ROC-AUC score of our models compared to the baselines. Through real-world experiments, we confirm the effectiveness of our framework against multi-noise GNSS spoofing attacks and extend our validation to other complex scenarios, including aperiodic GNSS attacks and wind disturbance.",
+   "authors": [
+    "Yifan Guo",
+    "Kartik A. Pant",
+    "Inseok Hwang"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "無人航空機（UAV）向け物理情報異常検出",
+   "summary_ja": "本論文は、物理法則の知識を深層学習モデルに統合した新しい異常検出フレームワーク「PIPD」を提案する。従来の物理情報フレームワークが損失関数の景観を鋭くする傾向があるのに対し、本手法は景観を滑らかにすることで効率的な学習を可能にする。GNSSスプーフィング攻撃や風乱流などのシミュレーションおよび実機実験において、ベースラインと比較してROC-AUCスコアが最大17.77%向上し、未知の異常に対する汎化性能の優位性を示した。",
+   "relevance": 85,
+   "relevance_reason": "物理情報ニューラルネットと異常検出の組み合わせであり、関心領域に直結する。"
+  },
+  {
+   "source": "arXiv",
+   "title": "Accelerated Modeling of Elastic Lattice Structures using Discontinuous Galerkin Domain Decomposition Reduced Order Models",
+   "url": "https://arxiv.org/abs/2612.40828",
+   "summary": "Elastic lattice structures are ubiquitous in the built environment and in mechanical metamaterials. Their global behavior derives from the component design along with the component connectivity at a system level. Simulating this rich behavior at large scales with Finite Element (FE) analysis can be computationally demanding. This work aims to accelerate the large-scale simulation of elastic lattice structures, while minimizing the cost of offline data generation. To this end, the Discontinuous Galerkin Domain Decomposition Reduced Order Model (DGDD-ROM) methodology is extended to elasticity simulations for materials with linear elastic and neo-Hookean hyperelastic behavior, and for the first time in three dimensions. Four example problems demonstrate the method. For each problem, the study evaluates the tradeoff between speedup and accuracy, along with the ability to generalize to unseen boundary conditions and lattice configurations. The code is released as part of the open-source library scaleupROM. The results show, for every problem studied, orders of magnitude speedup at 1% relative displacement error. The ROM furthermore generalizes to unseen boundary conditions and system level topology. These results show that the DGDD-ROM method gives large speedups over the full-order FE model, while significantly amortizing the cost of data generation and training. The work further enables the design of efficient lattice structures that harness the large scale mechanical behavior of component assemblies.",
+   "authors": [
+    "Axel Larsson",
+    "Seung Whan Chung",
+    "Youngsoo Choi",
+    "Sigrid Adriaenssens"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "不連続ガラーキン領域分割縮約モデルを用いた弾性格子構造の高速モデリング",
+   "summary_ja": "弾性格子構造の大規模シミュレーションを高速化するため、不連続ガラーキン領域分割縮約モデル（DGDD-ROM）を線形弾性及び超弾性材料に拡張し、初めて3次元適用を実現した。オフラインデータ生成コストを最小限に抑えつつ、既知の境界条件やトポロジーだけでなく、未見の条件にも汎化できることを示した。結果として、相対変位誤差1%以下でフルオーダー有限要素法比で桁違いの高速化を達成し、効率的な格子構造設計を可能にした。",
+   "relevance": 85,
+   "relevance_reason": "縮約モデルと物理シミュレーション高速化の組み合わせであり、関心領域に直結する。"
+  },
+  {
+   "source": "arXiv",
+   "title": "Learning to Predict Subsurface Quantities of Interest from Their Own Histories",
+   "url": "https://arxiv.org/abs/2612.41216",
+   "summary": "Many subsurface applications require predictions of only a few quantities of interest (QoIs), although the underlying systems involve high-dimensional states, coupled physical processes, and uncertain geological properties. Direct prediction of these QoIs is challenging because their evolution depends on information that is not contained in their instantaneous values. In this work, we learn to forecast QoIs from their own histories using a data-driven approach that requires no other state or geological property inputs to the surrogate. We treat geological properties and unobserved physical states as unresolved variables. Motivated by the Mori-Zwanzig formalism, we use memory-based flow map learning (FML) to approximate their influence through finite QoI histories. Prescribed operational controls are included when applicable. We evaluate the approach using numerical examples of well production rates, carbon dioxide plume-center migration, and maximum fault slip tendency, spanning flow, transport, and coupled geomechanics in reservoir simulation. Tests on geological realizations excluded from training show that the learned models capture the principal temporal behavior of the target QoI responses. Once an initial history is supplied, the surrogates provide forecasts at substantially lower online cost than full-order simulations. These results demonstrate that low-dimensional QoI response histories can support efficient forecasting in complex multiphysics subsurface systems without reconstructing the full state or identifying the uncertain geological properties.",
+   "authors": [
+    "Xuqi Zhang",
+    "Hannah Lu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "地下の関心量（QoI）の履歴からその予測を学習する",
+   "summary_ja": "高次元な地下物理システムにおいて、関心量（QoI）の履歴のみから将来の値を予測するデータ駆動型サロゲートモデルを提案する。Mori-Zwanzig形式論に基づき、未観測状態や地質的不確実性の影響を有限長の履歴情報で近似するメモリベースのフローマップ学習（FML）手法を採用した。油井生産量、CO2プルーム移動、断層すべり傾向など、フロー・輸送・ジオメカニクス結合シミュレーションで検証し、フルオーダーシミュレーションより大幅に低い計算コストで主要な時間的挙動を再現できることを示した。",
+   "relevance": 85,
+   "relevance_reason": "サロゲートモデルと物理情報的手法の組み合わせであり、効率化に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "Classical and quantum feature maps as implicit integrators for non-global logarithms",
+   "url": "https://arxiv.org/abs/2612.41224",
+   "summary": "Energy vetoes in a restricted angular region generate non-global logarithms, whose resummation requires the nonlinear evolution of correlated soft emissions. Physics-informed networks and variational quantum circuits have been proposed as solvers for equations of this kind. We show that, when the features are held ?xed and the readout is ?tted by least squares, both are implicit Runge? Kutta methods whose coe?cients follow from the feature map alone. Two numbers, the defects of the ?rst two order conditions, then predict the error of the leading-logarithmic evolution without any ?tted parameter. The prediction agrees with the measured error to be better than ?ve percent for seven-function circuits at ?fty or more time windows. It also explains why re?ning the time grid does not help: a map that cannot represent a linear function of time de?nes an inconsistent method. Adding that function restores consistency in exact arithmetic. Circuits designed from the order conditions, without solving the evolution equation, improve the measured accuracy by factors from about ?fty to more than 105. A polynomial basis of the same size remains more accurate and cheaper. With the time step under control, we take the angular problem to the continuum with two independent regulators and obtain the survival probability deep in the tail, where ?nite-resolution results overestimate it by about thirty per cent. At next-to-leading accuracy we verify the hard, soft and running contributions independently, and we present matched gap fractions for lepton and hadron colliders.",
+   "authors": [
+    "Tariq Mahmooda",
+    "Aftab Ahmadb",
+    "Alfredo Raya",
+    "HassabAlla M. A. Mahmoud"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "古典的および量子的特徴マップは非グローバル対数の暗黙的積分器として機能する",
+   "summary_ja": "本研究では、物理情報ニューラルネットや変分量子回路が、固定特徴量と最小二乗法による読み出しの組み合わせにおいて、暗黙的ルンゲ・クッタ法として機能することを示した。特徴マップのみから導かれる係数を用いることで、パラメータフィッティングなしに誤差を予測可能であり、時間窓が無限大でも5%以内の精度で実測値と一致することが確認された。さらに、順序条件に基づいて設計された回路は、進化方程式を解かずに精度を大幅に向上させるが、同サイズの多項式基底の方が依然として高精度かつ低コストであることが判明した。最終的に、連続極限での計算により、有限解像度では過大評価される尾部の生存確率を正確に求め、次導精度での検証も行った。",
+   "relevance": 85,
+   "relevance_reason": "物理情報ニューラルネットと量子回路の数理的性質を解析し、数値積分の精度向上に活用する手法を提案しているため。"
+  },
+  {
+   "source": "arXiv",
+   "title": "Design and Analysis of Nano Medical Foundation Models",
+   "url": "https://arxiv.org/abs/2612.39824",
+   "summary": "This study proposes a reproducible workflow for designing and analyzing sub-100-million-parameter decoder-only language models (LMs) from scratch for medical question answering (QA). The workflow integrates synthetic data generation, architectural hyperparameter tuning, and a three-level evaluation methodology measuring training-set memorization, paraphrase generalization, and knowledge-based generalization. A synthetic dataset of approximately 318,000 samples was generated using Qwen3-14B as the teacher model, and hyperparameter tuning led to the selection of a 51.5-million-parameter architecture. Evaluated on a gold-standard dataset using ChatGPT-5, the proposed model correctly answered 38% of questions, compared to 13% achieved by BioGPT (347M parameters), demonstrating that a tailored small model can outperform a domain-specific model nearly seven times its size. Across all capability levels, English fluency and grammatical correctness consistently exceeded 90%. To demonstrate practical utility for local, low-resource inference, the model was deployed onto a ROBOTIS OP3 humanoid robot for on-device medical QA. Overall, the proposed workflow advances the development of privacy-preserving, edge-deployable nano-scale medical foundation models.",
+   "authors": [
+    "Yen-Che Hsiao",
+    "Abhishek Dutta"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "ナノ医療基盤モデルの設計と分析",
+   "summary_ja": "本研究は、医療質問応答向けに1億パラメータ未満のデコーダ専用言語モデルをゼロから設計・分析する再現可能なワークフローを提案する。Qwen3-14Bを教師モデルとして約31.8万サンプルの合成データを生成し、ハイパーパラメータチューニングにより5150万パラメータのアーキテクチャを選定した。評価では、BioGPT（3.47億パラメータ）の13%に対し38%の正答率を達成し、小型モデルが大型ドメイン特化モデルを上回ることを示した。さらに、ローカル推論の実用性を検証するため、ROBOTIS OP3ヒューマノイドロボットへのオンデバイスデプロイメントも実施している。",
+   "relevance": 85,
+   "relevance_reason": "LLMの小型化・効率化とエッジ推論への適用が関心と一致"
+  },
+  {
+   "source": "arXiv",
+   "title": "MCMC-Guided Remasking for Discrete Diffusion: Bias-Controlled Parallel Inference",
+   "url": "https://arxiv.org/abs/2612.39913",
+   "summary": "Masked diffusion models (MDMs) offer a promising alternative to autoregressive language models by enabling parallel token generation. Recent self-correction techniques, such as remasking, can improve generation quality, but their behavior under parallel token updates still remains poorly understood. In particular, the induced transition kernels can deviate from the desired sampling dynamics, undermining the motivation of diffusion-based generation. In this work, we introduce BReSC (Balanced Remasking with Staleness Control), a training-free remasking sampler grounded in a principled Markov chain Monte Carlo (MCMC) viewpoint. We identify two fundamental biases in parallel remasking: drift bias caused by unbalanced transitions, and a staleness bias caused by simultaneously updating coupled tokens from stale contexts. BReSC addresses these biases through an entropy-balanced remasking policy satisfying coordinate-wise detailed balance, together with an online optimization routine that reduces a staleness proxy by suppressing high-interference parallel updates. We theoretically characterize both biases under idealized assumptions, guiding the design of our practical sampler. We benchmark BReSC on OpenWebText unconditional generation and downstream LLaDA tasks against existing baselines.",
+   "authors": [
+    "Yuchen Lou",
+    "Xiaotian Wang",
+    "Minshuo Chen",
+    "Chang-Han Rhee"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "離散拡散におけるMCMC誘導リマスキング：バイアス制御並列推論",
+   "summary_ja": "マスク拡散モデル（MDM）の並列トークン生成における自己修正手法「リマスキング」の理論的課題を解決する。並列更新時に生じるドリフトバイアスとステールネスバイアスを特定し、マルコフ連鎖モンテカルロ（MCMC）の観点から詳細平衡条件を満たすバランス型リマスキングポリシー「BReSC」を提案する。高干渉な並列更新を抑制するオンライン最適化ルーチンにより、学習不要でサンプリング品質を向上させる。OpenWebTextおよびLLaDAタスクでのベンチマークにより、既存ベースラインに対する有効性を示した。",
+   "relevance": 85,
+   "relevance_reason": "LLM推論高速化とMCMC手法の融合であり、ユーザーの関心に直結する。"
+  },
+  {
+   "source": "arXiv",
+   "title": "Look It Up: A Static Token Table Carries Most of a Routed FFN's Gain",
+   "url": "https://arxiv.org/abs/2612.39962",
+   "summary": "A language model can use context to choose how many and which groups of feed-forward units process each token. How much of the benefit can a new model recover if it knows only which groups each token type usually uses? We extract a lookup table from a trained router, discard the model weights and train a new model with the table fixed. On OpenWebText, the table recovers 85% of the router's reduction in validation loss over a 124M-parameter GPT-2 at comparable compute. When we exchange rows among tokens of equal width and similar frequency, recovery falls to 60%. Each group runs almost as often as before, yet, at our default learning rate, loss rises in all eight paired comparisons at 51M and 124M. At 51M, tables also transfer across seeds and corpora. These default-rate results suggest that a router learns a reusable pattern of parameter sharing, which a new model can use without contextual routing. Whether its value lies in sharing within layers or alignment across layers remains open.",
+   "authors": [
+    "Daniel Zhang",
+    "Zheng Ma",
+    "Jiazhen Chen",
+    "Jiacheng Chen",
+    "Ali Ghodsi"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "参照せよ：静的トークンテーブルがルーティングFFNの利得の大部分を担う",
+   "summary_ja": "本研究では、訓練済みルーターから抽出した静的なトークン-FFNグループ対応表を用い、コンテキスト依存の動的ルーティングなしで新しいモデルを訓練する手法を提案する。OpenWebText上では、この静的テーブルが124MパラメータGPT-2に対する検証損失削減効果の85%を回復し、計算コストを同等に保ちつつ効率化を実現した。トークン間の行交換により回復率が60%に低下する結果から、ルーターが学習するのは再利用可能なパラメータ共有パターンであることが示唆される。この手法は、動的な推論コストを削減しつつLLMの性能を維持する新たな効率化アプローチとして注目される。",
+   "relevance": 85,
+   "relevance_reason": "LLMの推論効率化とアーキテクチャ設計に直結する手法"
+  },
+  {
+   "source": "arXiv",
+   "title": "QuickGameBench: Benchmarking AI Systems That See, Think, and Act in Realtime",
+   "url": "https://arxiv.org/abs/2612.40075",
+   "summary": "Most AI benchmarks pause the environment while a model thinks, but real-world tasks such as robotics and live software run on a clock. We introduce QuickGameBench, a benchmark of 20 short browser games (at most one minute each) where humans and AI play through the same screen and controls without pausing. Across 18 AI systems (3 trials per game each) and a five-person human panel, a clear gap remains. Humans average 0.793 (clearing 72% of runs), while the strongest AI system, OpenAI's live-video desktop agent Skydive (GPT-6.1 Terra), reaches 0.605 (31/60 trials cleared), nearly 34x higher than the same model inside a turn-based Codex harness (0.018). Every API and local-GPU harness scores at most 0.126, with fast local open models without reasoning (Qwen4-35B-A3B at 0.126) beating slower frontier APIs (GPT-6.3 Astra at 0.105). Inspecting gameplay replays shows that even live-video agents struggle with hand-eye coordination, recovering from mistakes, timed action holds, and anticipating moving targets. Online GRPO post-training improves open models on the games they train on, but a clean held-out split shows no transfer to unseen games.",
+   "authors": [
+    "Hui Kang Tong (Huy)",
+    "Thinh Nguyen (Huy)",
+    "Nguyen Anh Nhat (Huy)",
+    "Vincent (Huy)",
+    "Nguyen",
+    "Sahil Dua"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "QuickGameBench: リアルタイムで視覚・思考・行動を行うAIシステムのベンチマーク",
+   "summary_ja": "リアルタイム環境でのAI性能を評価する新ベンチマークQuickGameBenchを提案する。20種のブラウザゲームを用い、ポーズなしで人間とAIが対等な条件でプレイする。結果、最強のAIエージェントでも人間の平均スコアに届かず、特に手眼協調やミスからの回復、移動目標の予測が課題であることが判明した。また、オンラインGRPOによる後学習は訓練済みゲームでは改善するが、未見ゲームへの転移は確認されなかった。",
+   "relevance": 85,
+   "relevance_reason": "LLMエージェント設計と評価手法・ベンチマークの両方に直結する"
+  },
+  {
+   "source": "arXiv",
+   "title": "When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains",
+   "url": "https://arxiv.org/abs/2612.40127",
+   "summary": "AI systems increasingly use frontier language models both to improve an answer and to judge whether it improved. This couples the optimizer to an evaluator that may share its blind spots. We introduce SlopBench, a stress test for this failure mode in open-ended conceptual domains, where no binary verifier can determine whether a revision improved the answer. SlopBench follows 50 answers written by Opus 4.8 through sixteen rounds of recursive revision and evaluates them with five Claude-family and three GPT-family judges. After sixteen rounds, Claude judges choose the deeply revised endpoint over the initial essay in 98-100% of comparisons, while GPT judges do so in 69-86%. By contrast, humans choose the deeply revised endpoint in only 8.0% of judgments -- an overwhelming divergence from frontier model preferences. SlopBench shows that whole-essay critique-revision can create a powerful improvement signal for frontier model judges even as blinded humans overwhelmingly judge the resulting writing far worse and less useful. This reversal exposes a consequential blind spot in frontier model evaluation and a concrete target for calibration. We release the code and dataset publicly.",
+   "authors": [
+    "Su Hyeong Lee",
+    "Jordan Fisher",
+    "Ben Levinstein"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "モデルが人間が強く拒否するものを好むとき：オープンエンド領域における改訂",
+   "summary_ja": "フロンティアLLMによる自己改訂と評価の結合が、人間の判断と乖離する「スロップ」現象をSlopBenchベンチマークで定量化した。16ラウンドの再帰的改訂後、Claude系ジャッジは98-100%で改訂版を好む一方、人間はわずか8%しか好まないという重大な不一致を示した。これはLLM評価における盲点を浮き彫りにし、ハルシネーションや評価指標の校正に重要な示唆を与える。コードとデータセットは公開されている。",
+   "relevance": 85,
+   "relevance_reason": "LLM評価・ハルシネーション対策・ベンチマーク設計に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "Coding rare failure modes in field reports when a fine-tuned classifier and a large language model agree",
+   "url": "https://arxiv.org/abs/2612.40128",
+   "summary": "Failures are counted by mode from codes on field reports, and a fine-tuned classifier seldom assigns the codes of rare failure modes. A large language model (LLM) given the code list can name rare codes without training reports, but also places them on many other reports. We propose an agreement rule: a rare code is placed only when it is the highest-ranked rare code within the classifier's top five and an LLM that answers without seeing this ranking names it. We test it with two open-weight LLMs on about 1.5 million cleaned medical device and aircraft service difficulty reports, filed from January 2025 to October 2026 under codes seen in training. The rule places 1.4 to 2.4 times as many rare codes correctly as the classifier, without more false placements, with LLM calls on 0.65% to 3.7% of reports. It finds more rare failure modes in three of four stream-years, with fewer false alarms in all four. For the reports without a rare code, a selection model that chooses among the coders' candidate codes raises accuracy over the classifier by 0.9 to 3.3 points when the LLM answers every report. Rare codes below the classifier's top five are not placed.",
+   "authors": [
+    "Jongkwan Choi"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "ファインチューニング済み分類器と大規模言語モデルが一致する場合のフィールドレポートにおける希少故障モードのコーディング",
+   "summary_ja": "医療機器や航空機のフィールドレポートにおいて、希少故障モードの自動分類精度を向上させる手法を提案する。ファインチューニング済み分類器の上位候補と、ランキングを見ずに回答するLLMの出力が一致した場合のみコードを付与する「合意ルール」を導入した。約150万件のデータで検証し、分類器単体と比較して希少コードの正解数を1.4〜2.4倍に増加させつつ、誤検出を増やさず、LLM呼び出しコストも最小限に抑えた。さらに、候補コードから選択するモデルを用いることで、分類器単体より精度を0.9〜3.3ポイント向上させた。",
+   "relevance": 85,
+   "relevance_reason": "LLMと分類器のハイブリッド活用と効率化が関心に合致"
+  },
+  {
+   "source": "arXiv",
+   "title": "Adaptive Macro Learning",
+   "url": "https://arxiv.org/abs/2612.40148",
+   "summary": "Interactive learning for long-horizon tasks, such as LLM-based agentic tasks, recommender systems, and dialogue systems is crucial for real world deployment. In many of these systems, the primary objective of interest is available after a long horizon (e.g., episode outcome of a web shopping agent, outcome after multi-turn interaction in a recommender system) but optimizing for this macro outcome is difficult due to sparse rewards, credit assignment issues, and long context. To overcome these challenges, recent research proposes heuristics that use dense micro feedback with sparse macro feedback. In this work, we study and identify the conditions where micro feedback can improve the macro objective of interest. We then propose a principled method to leverage rich but imperfect micro feedback such that the overall gradient update improves the macro level performance. Empirical analysis on a synthetic task shows that our method adapts under varying conditions and remains competitive while learning more efficiently than existing baselines.",
+   "authors": [
+    "Richa Rastogi",
+    "Thorsten Joachims"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "適応的マクロ学習",
+   "summary_ja": "LLMエージェントや推薦システムなど、長期タスクにおける報酬のスパース性とクレジットアサインメント問題を解決するため、密なマイクロフィードバックとスパースなマクロフィードバックを統合する手法を提案する。マイクロフィードバックがマクロ目標の改善に寄与する条件を理論的に特定し、不完全なフィードバックを用いてもマクロ性能を向上させる原理的な勾配更新法を導出する。合成タスクでの実験により、既存ベースラインより効率的に学習し、条件変化に適応できることを示した。",
+   "relevance": 85,
+   "relevance_reason": "LLMエージェント設計と強化学習手法の両方に直結する重要な研究"
+  },
+  {
+   "source": "arXiv",
+   "title": "Godwit: Burning Model Weights for KV Cache During a Single Generation",
+   "url": "https://arxiv.org/abs/2612.40182",
+   "summary": "A language model that holds its weights fixed has a hard horizon: once the weights $W$ and the growing key-value (KV) cache fill the device memory $M$, generation stops. We study Godwit Endurance Inference (GEI), in which a model with nested sub-configurations burns its own weights during a single generation, downward only, and hands the freed memory to the KV cache. We formulate the problem as finite-horizon control under the constraint $W(c_t)+K_t \\le M$ with irreversible burning, solved by a dynamic-programming burn schedule, and measure the three conditions the method depends on. When burning can help: the context memory a task accumulates must be comparable to the burnable weight budget; on current trained-nesting checkpoints this holds under batched serving rather than for a single sequence. What a framework must provide: each burn level must be one allocation shared with no kept weight, and the cache must grow without recopying. Whether the cache survives a switch: on Gemma 3n E4B, a small configuration reading a cache written by its large parent shows a measurable distribution shift but no detected accuracy cost, from a 184-token to a 16k-token foreign cache, mid-answer and, in a pre-registered worst case, from the first token. Burning extends the horizon as its arithmetic says: by exactly the predicted 36,864 tokens on Qwen3-8B at batch 1, and, on the trained-nesting Gemma 3n E4B at batch 16 in a pre-registered run, by 19,455 tokens per sequence, within one token of the registered prediction. Four analyses were pre-specified before their data existed. At equal memory, burning outperforms KV-cache eviction once the prompt is several times the eviction budget: on 4k-token prompts GEI solves 62% of problems against 36% for SnapKV and 0% for StreamingLLM, and on 16k-token prompts 40% against 6% and 0%.",
+   "authors": [
+    "Hossein Jamali",
+    "Frederick C. Harris Jr"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "Godwit: 単一生成中にKVキャッシュのためにモデル重みを焼却する",
+   "summary_ja": "本論文は、推論中にモデルの重みを不可逆的に解放（焼却）し、そのメモリをKVキャッシュに転用することで生成ホライズンを延長する手法「Godwit Endurance Inference」を提案する。動的計画法を用いた焼却スケジュールにより、メモリ制約下での最適制御問題を定式化し、バッチサービング環境下での有効性を示した。実験では、Qwen3-8BやGemma 3n E4Bにおいて予測通りのトークン数延長を実現し、同等のメモリ条件下でKVキャッシュ逐出手法（SnapKV, StreamingLLM）を大幅に上回る精度を達成した。",
+   "relevance": 85,
+   "relevance_reason": "LLM推論のメモリ効率化と高速化に直結する革新的な手法"
+  },
+  {
+   "source": "arXiv",
+   "title": "Beyond Consensus: Anchoring Self-Evolving Reasoning in Code Execution",
+   "url": "https://arxiv.org/abs/2612.40227",
+   "summary": "Reinforcement learning with verifiable rewards has driven strong progress in mathematical reasoning, but self-evolving methods that generate their own problems lack reference answers. Existing frameworks rely on the Solver's majority vote for pseudo-labels; this signal often fails on hard boundary problems and trains the model on shared errors. To address this challenge, we propose Anchored Co-Evolution (ACE), a framework that grounds self-evolution in deterministic code execution rather than model consensus. In ACE, a frozen Coder writes a program for each generated question, and the framework uses this single artifact in three practical ways at no extra query cost: (1) establishing verified ground-truth labels through execution consensus, (2) guiding intermediate reasoning steps via privileged step reweighting, and (3) promoting curriculum diversity using code embeddings. Across four backbones, ACE achieves the highest average accuracy on seven math benchmarks and three general reasoning benchmarks, with steady multi-round improvements and no training collapse.",
+   "authors": [
+    "Qiyuan Chen",
+    "Yuze Zhao",
+    "Jiahe Chen",
+    "Yingda Chen",
+    "Jian Wu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "コンセンサスを超えて：コード実行による自己進化推論のアンカリング",
+   "summary_ja": "強化学習における自己進化手法で、多数決による擬似ラベルが困難な問題で失敗する問題を解決するため、コード実行を基準とするフレームワークACEを提案する。凍結されたコーダーが生成した問題に対応するプログラムを作成し、その実行結果を検証済み正解ラベルの確立、中間推論ステップの重み付け、カリキュラムの多様性向上に利用する。追加のクエリコストなしで4つのバックボーンモデルにおいて、数学および一般推論ベンチマークで最高精度を達成し、安定した改善と学習崩壊の回避を実現した。",
+   "relevance": 85,
+   "relevance_reason": "LLM推論強化とエージェント設計、評価手法に直結する高関連度"
+  },
+  {
+   "source": "arXiv",
+   "title": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
+   "url": "https://arxiv.org/abs/2612.40275",
+   "summary": "Quadratic models have explained many phenomena in deep learning optimization, motivating us to exploit quadratic theory to design better optimization algorithms. Surprisingly, several natural prescriptions derived from quadratic intuition fail to deliver their expected benefits in LLM pretraining. These failures motivate us to investigate the limits of quadratic intuition in large-step optimization. We identify four striking phenomena: (i) the learning rate multiplied by the maximal Hessian eigenvalue can remain far above the classical stability threshold of 2, while its directional counterpart continues to oscillate around 2; (ii) projecting out the leading Hessian eigenvector to suppress oscillations either triggers severe loss spikes or fails to accelerate optimization; (iii) moving along the leading Hessian eigenvector achieves surprisingly little loss reduction; and (iv) model merging fails to replace learning rate decay despite its superior asymptotic convergence rate on noisy quadratic models. To understand these phenomena, we turn to one of the simplest nonquadratic models, logistic regression with only two training examples. We prove that gradient descent can sustain arbitrarily large supercritical sharpness over any prescribed horizon while more than halving the loss. The key insight is that while sharpness remains high, the samples dominating the local curvature change at every step, inducing dramatic Hessian rotation. We further discover a strong dependence of Hessian rotation on the learning rate in LLM pretraining. Under full-batch gradient descent, the sharpest Hessian eigendirection remains nearly fixed at small learning rates but rotates by up to $79.2^\\circ$ per step at large learning rates. We conjecture that rapid Hessian rotation at large learning rates poses a fundamental challenge to developing second-order optimizers that outperform large-step first-order methods.",
+   "authors": [
+    "Huanran Chen",
+    "Kaiyue Wen",
+    "Haodong Wen",
+    "Ke Shen",
+    "Kaifeng Lyu",
+    "Jun Zhu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "二次的直感の限界：大ステップLLM最適化におけるヘッセ行列の回転",
+   "summary_ja": "大規模言語モデル（LLM）の事前学習において、二次モデルに基づく最適化理論が期待通りの効果を発揮しない現象を分析した。学習率を大きくした場合、ヘッセ行列の固有方向がステップごとに大きく回転し、従来の安定性基準や2次最適化手法の前提が崩壊することを示した。この回転は学習率に強く依存し、大ステップでは1ステップあたり最大79.2度の回転が観測された。この発見は、大ステップ条件下で1次手法を超える2次最適化アルゴリズムの開発が根本的に困難であることを示唆している。",
+   "relevance": 85,
+   "relevance_reason": "LLM推論・学習の効率化と最適化手法の根本的限界に関わるため"
+  },
+  {
+   "source": "arXiv",
+   "title": "Improving Attacks on Agents with Adversarial Decision Support",
+   "url": "https://arxiv.org/abs/2612.40277",
+   "summary": "LLM-powered agents interact autonomously with the world by using software tools to understand and complete long-running tasks. To evaluate such agents and understand how they can be led to fail (for example, execute unsafe code or leak private information), a red team attacker must coordinate adversarial prompts with environment information to create prompt injections; for example, a target agent may be vulnerable to manipulation via an email inbox. Contemporary approaches to this problem, including open-ended generation and heuristic search, rely on well-defined heuristics or tuned agent priors. The proposed Adversarial Decision Support Harness (ADSH) provides a reusable, learnable abstraction for LLM agents to construct prompt injections using sets of adversarial tools. By constraining each attack to a series of decisions with fixed sets of tools, ADSH-supported agents demonstrate state-of-the-art adversarial performance against frontier reasoning models on popular prompt injection benchmarks, increasing the attack success rate of GPT-4o against large models (e.g. GPT-6-Luna, Gemini-2.5-Pro) from under 30\\% to over 95\\% with the harness in AgentDojo and MCPTox environments. Further, we demonstrate that after ADSH critics are trained, the harness can be applied to other attacker LLMs and against new target agents with similar success.",
+   "authors": [
+    "Roman Belaire",
+    "Ramayya Krishnan"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "敵対的決定支援によるエージェントへの攻撃の改善",
+   "summary_ja": "LLMエージェントに対するプロンプトインジェクション攻撃を強化するフレームワーク「ADSH」を提案する。敵対的ツールセットを用いた一連の意思決定として攻撃を定式化し、既存のヒューリスティック手法に依存しない再利用可能な抽象化を実現した。AgentDojoなどのベンチマークにおいて、GPT-4oによる攻撃成功率を30%未満から95%以上に向上させ、最先端推論モデルに対するSOTA性能を示した。さらに、学習済みクリティクを用いることで、他の攻撃者LLMや新しいターゲットエージェントにも同様の成功率で適用可能であることを実証している。",
+   "relevance": 85,
+   "relevance_reason": "LLMエージェント設計と評価・ハルシネーション対策（セキュリティ）に直結"
+  },
+  {
+   "source": "arXiv",
+   "title": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+   "url": "https://arxiv.org/abs/2612.41247",
+   "summary": "Physics-based retargeting of human motions provides dynamically feasible trajectories as high quality training data for general robot control, but retargeting whole-body motions that involve human-object interaction is difficult. Trajectory optimization, the main approach to this problem, has so far worked mostly on hand-only manipulation clips or full-body motions without objects. We present Policy-Prior-Anchored Trajectory Optimization (PPATO), which extends this success to whole-body manipulation by introducing a general locomotion-tracking policy into the optimization loop. This surprisingly simple addition provides a strong prior for whole-body optimization that shrinks the effective search space. It allows the solver to concentrate more on handling the objects rather than keeping balance and refining body posture. With PPATO, the retargeted motions achieve an 87.2% success rate on OMOMO and halves the object tracking error of the strongest baseline. It is also 1.4x faster because it needs only half as many samples per iteration. Using these higher-quality retargeted motions, we train a multi-clip box-carrying policy that achieves an 89.1% success rate in simulation. Together, these results establish PPATO as a scalable source of physically consistent whole-body interaction data, a key step towards general-purpose humanoid loco-manipulation policies.",
+   "authors": [
+    "Wenxuan Ma",
+    "Jens Bei{\\ss}wenger",
+    "Anna Manasyan",
+    "Georg Martius",
+    "Wieland Brendel"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "PPATO: ヒューマノイドと物体の相互作用における追従ポリシー事前分布を用いた全身軌道最適化",
+   "summary_ja": "ヒューマノイドロボットの全身運動と物体操作を伴う軌道最適化手法PPATOを提案する。追従ポリシーを事前分布として最適化ループに導入することで、バランス維持や姿勢調整の計算負荷を低減し、物体追従にリソースを集中させる。これにより、OMOMOベンチマークでの成功率を87.2%に向上させ、物体追従誤差を半減すると同時に、反復あたりのサンプル数を半分に抑えて1.4倍高速化した。高品質なリターゲットデータを生成し、シミュレーションでの箱運びポリシー訓練に活用した結果、89.1%の成功率を達成した。",
+   "relevance": 45,
+   "relevance_reason": "軌道最適化と強化学習の組み合わせだが、宇宙分野ではなくロボット制御が主眼"
+  },
+  {
+   "source": "arXiv",
+   "title": "SuTaR: Surrogate-Guided Tactile Residual Learning for Vision-Language-Action Models",
+   "url": "https://arxiv.org/abs/2612.40558",
+   "summary": "Adapting pretrained vision-language-action (VLA) models to contact-rich manipulation with limited tactile demonstrations remains challenging. Action-level supervision provides only indirect guidance on how tactile features should modify the policy's predictions. We introduce Surrogate-Guided Tactile Residual Learning (SuTaR), a post-training method that constructs explicit supervision for tactile residuals. SuTaR reuses a frozen pretrained tactile encoder and integrates its features through lightweight adapters that add contact-conditioned residuals to intermediate action-expert features. During training, a response surrogate predicts how candidate residual modifications change the policy's flow-velocity prediction and guides a search for modifications that reduce prediction error. The current policy verifies the selected candidates, and only residuals from candidates that reduce the error become supervision targets for the adapters. The surrogate is used only during training; deployment runs the adapted policy directly. Across six UniVTAC simulation tasks, SuTaR achieves mean success rates of 72.0% with GR00T and 69.0% with SmolVLA, improving over the corresponding baselines by 24.7 and 41.8 percentage points, respectively. Across three real-robot tasks, SuTaR achieves 62.7% mean success, compared with 49.3% for tactile residual adaptation trained without surrogate guidance and 26.7% for GR00T.",
+   "authors": [
+    "Bo Yin",
+    "Jingyun Chang",
+    "Yifan Chen",
+    "Kaiyou Song"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "surrogate",
+   "topics": [
+    "surrogate"
+   ],
+   "title_ja": "SuTaR: 視覚言語行動モデルにおけるサロゲート誘導触覚残差学習",
+   "summary_ja": "事前学習済み視覚言語行動（VLA）モデルを、限られた触覚デモデータで接触豊富な操作タスクに適応させるための後学習手法「SuTaR」を提案する。本手法は、凍結した触覚エンコーダの特徴量を軽量アダプタ経由でアクションエキスパートに追加し、予測誤差を低減する残差修正を探索する。訓練時には、候補となる残差修正がポリシーのフロー速度予測に与える影響を予測するレスポンスサロゲートを用い、誤差を低減する候補のみを教師信号としてアダプタを学習させる。6つのシミュレーションタスクと3つの実ロボットタスクにおいて、ベースラインと比較して成功率を大幅に向上させることを示した。",
+   "relevance": 45,
+   "relevance_reason": "サロゲートモデル活用とLLM関連だが、対象がロボット操作であり軌道力学とは無関係"
+  },
+  {
+   "source": "arXiv",
+   "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+   "url": "https://arxiv.org/abs/2612.39780",
+   "summary": "Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task it learned and which motifs it recognises. We tested five large language models (LLMs), two frontier and three open-weight, in a Python sandbox that prohibited forward passes and Internet access. We scrambled each target's weights without changing its function and varied the information available to the agent. From weights alone, Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72. Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target's training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively. Across the five LLMs, clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade. Fable 5.2 recovered the sequence period of all ten models trained with period 5 or 7, and when provided with attention measurements, Fable 5.2 and Opus 5.5 answered correctly on every attempt under both prompts. Across four ESM-2 model sizes, Opus 5.5 recovered 99.6% of the scrambled amino-acid assignments and identified 85% of the top attention heads for residue contacts in the largest model. In this study, we show how to disentangle the contributions of model weights, reference labels and prior knowledge to an agent's interpretation. By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions.",
+   "authors": [
+    "Charalampos Koilakos",
+    "Alexandros Tzanakakis",
+    "Ilias Georgakopoulos-Soares"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "DNAおよびタンパク質モデルの重みから言語モデルエージェントが推論できること",
+   "summary_ja": "本研究では、DNAやタンパク質モデルの重みから、そのモデルが学習した生物学的特性（例：学習データに由来する系統、認識するモチーフ、残基接触など）を推論できるかを検証した。5つのLLMを用い、フォワードパスやインターネットアクセスを禁止した環境で、重みのみ、参照ラベル付き、アテンション測定値付きの3条件で評価を行った。結果、Opus 5.5は重みのみでチェックポイントの順序を正しく特定し、Fable 5.2は系列周期を正確に復元した。また、参照ラベルやアテンション情報を与えることで、系統の特定精度や残基接触の特定率が大幅に向上することが示された。この手法により、モデルの重み、参照情報、事前知識の寄与を分離し、生物学的基盤モデルの予測メカニズムを測定可能な仮説として定式化できる。",
+   "relevance": 45,
+   "relevance_reason": "LLMのエージェント設計とモデル解釈が中心だが、対象が生物系であり軌道力学とは無関係"
+  },
+  {
+   "source": "arXiv",
+   "title": "Grounded Entity-Attribute-Value Extraction from Operational Documents",
+   "url": "https://arxiv.org/abs/2612.39997",
+   "summary": "Extracting reusable entity-attribute-value (EAV) records from operational documents requires locating the relevant text, associating the fields correctly, and avoiding extraction from passages that make no claim. We evaluate an encoder-based pipeline with a fine-tuned span highlighter, four grouping methods, and an optional classifier for rejecting nonclaim passages, on human-annotated technical documentation for a commercial cloud computing service. Across five paired seeds, the precision-constrained configuration with the highest validation F1 reaches $71.02 \\pm 3.93$% precision, $58.68 \\pm 1.83$% recall, and $64.19 \\pm 1.46$ exact-EAV F1 on a test set containing claims and nonclaims. A policy-guided zero-shot LLM baseline reaches 57.14 exact-EAV F1 on the same test set. Rejecting passages classified as nonclaims increases mean test precision at the cost of recall. Diagnostic experiments that supply gold entity, attribute, and value spans improve mean F1 for three grouping methods but lower it for the fourth when model weights and decision rules remain fixed.",
+   "authors": [
+    "Yasmin Salehi (McGill University)",
+    "Neda Kordjazi (Amazon)",
+    "Mariam Dundua (Amazon)",
+    "Vishaal Kapoor (Amazon)",
+    "Evren Yortucboylu (Amazon)",
+    "Sarthak Ahuja (Amazon)",
+    "Rebecca Steinert (Amazon)"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "運用文書からの根拠付きエンティティ・属性・値抽出",
+   "summary_ja": "運用文書から再利用可能なエンティティ・属性・値（EAV）レコードを抽出するエンコーダベースのパイプラインを評価した。ファインチューニングされたスパンハイライターと4つのグループ化手法、および非主張文の拒否分類器を用い、クラウドサービスの技術文書で検証した。精度制約下で最高F1スコア64.19%を達成し、ゼロショットLLMベースライン（57.14%）を上回った。非主張文の拒否は精度を向上させるがリコールを犠牲にし、ゴールドスパンの供給は手法によってF1の挙動が異なることが示された。",
+   "relevance": 45,
+   "relevance_reason": "LLM活用と情報抽出だが、軌道力学やサロゲートモデルとの直接の関連は薄い"
+  },
+  {
+   "source": "arXiv",
+   "title": "Close Enough to Be Dangerous: Structural Shortcuts Behind Large Language Models' Knowledge of ICD Codes",
+   "url": "https://arxiv.org/abs/2612.40022",
+   "summary": "Language models (LMs) are widely explored to assign and interpret the medical codes that underlie clinical documentation, billing, and research, but remain limited by inaccurate or imprecise coding. We investigate these failures and show that LMs' apparent familiarity with coding reflects structural shortcuts drawn from broad disease categories rather than knowledge of the lower-level subdivisions where clinical details reside. Specifically, we pair real codes with look-alike variants that substitute fictitious characters across hierarchical subdivision, category, and chapter levels, finding that models accept codes with fictitious subdivisions almost as often as real codes. Through activation patching, we provide mechanistic evidence that models rely primarily on category-level representations rather than subdivisions. In addition, we demonstrate how open-ended generation and chain-of-thought reasoning can exacerbate shortcuts, while common safeguards, from uncertainty monitoring to activation steering, may fail to reliably detect or mitigate them. Lastly, we demonstrate how such shortcuts may drive biases toward certain country-specific code sets over others. As LMs witness rapid adoption in healthcare, our work highlights the risk of subtle, shortcut-driven errors that may propagate across patient records, claims, and care, underscoring the need for more rigorous evaluation and localized safeguards in clinical deployment.",
+   "authors": [
+    "Kevin H. Guo",
+    "Chao Yan",
+    "Zhijun Yin",
+    "Bradley Malin"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "危険なほど近い：LLMのICDコード知識の背後にある構造的ショートカット",
+   "summary_ja": "大規模言語モデル（LLM）が医療用ICDコードを処理する際の誤りを分析し、モデルが詳細な下位分類ではなく上位カテゴリの構造的特徴に依存する「ショートカット」を利用していることを示した。活性化パッチングによるメカニズム解析を通じて、モデルがカテゴリレベルの表現に頼っていることを実証し、チェーンオブスラット推論や不確実性監視といった一般的な対策ではこの問題を十分に検出・緩和できないことを明らかにした。さらに、特定の国固有のコードセットへのバイアスも示唆し、臨床現場でのLLM導入における厳密な評価とローカライズされた安全対策の必要性を強調している。",
+   "relevance": 45,
+   "relevance_reason": "LLMのハルシネーション対策と評価手法に関わるが、医療特化のため直接の関連は中程度"
+  },
+  {
+   "source": "arXiv",
+   "title": "Maximally superintegrable Hamiltonian systems at a 1:2 resonant equilibrium",
+   "url": "https://arxiv.org/abs/2612.40967",
+   "summary": "We present a computational method for finding systems with $n-1$ independent analytic first integrals in parametric families of polynomial differential systems near a resonant equilibrium. Necessary conditions on the parameters are obtained from the distinguished Poincar\\'e--Dulac normal form and the Hilbert basis of the monoid of resonances. The resulting polynomial ideal is decomposed using methods of computational algebra. Sufficiency is proved by constructing first integrals. We apply the method to quartic Hamiltonians with two degrees of freedom at a $(1:-1:2:-2)$ resonant equilibrium, which corresponds to two real harmonic oscillators in $1:2$ resonance. For a ten-parameter family of reversible Hamiltonians we obtain a complete classification of the locally maximally superintegrable systems: there are three families. The nontrivial systems in two of these families have polynomial first integrals and are analytically orbitally linearizable but not analytically linearizable. The systems in the third family are analytically linearizable and admit an explicit non-polynomial analytic first integral for nonzero parameter values. Finally, we study numerically how the dynamics of the real systems changes under perturbations, from superintegrability through approximate Liouville integrability to mixed regular--chaotic motion, and identify a period-doubling bifurcation of the central periodic orbit.",
+   "authors": [
+    "Ivan Mastev",
+    "Valery G. Romanovski"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "1:2共鳴平衡点における最大超可積分ハミルトン系",
+   "summary_ja": "共鳴平衡点近傍の多項式微分方程式系において、独立な解析初等積分を持つ系を計算代数的手法を用いて系統的に探索する手法を提案する。Poincaré-Dulac正規形とHilbert基底から得られる必要条件に基づき、多項式イデアルを分解することでパラメータ空間を分類する。2自由度の4次ハミルトニアン系に適用し、最大超可積分系の完全な分類（3つの族）を導出した。さらに、摂動下でのダイナミクス変化を数値的に解析し、超可積分性からLiouville可積分性、そして混合的な規則的・カオス的運動への遷移および周期倍化分岐を特定した。",
+   "relevance": 15,
+   "relevance_reason": "機械学習や軌道力学の最適化とは無関係な純粋数学・ハミルトン系の理論研究であるため"
+  },
+  {
+   "source": "arXiv",
+   "title": "Right-handedness on strictly convex energy levels and a conjecture of Ghys",
+   "url": "https://arxiv.org/abs/2612.41346",
+   "summary": "We prove that the Reeb flow on a smooth compact and strictly convex energy level in $\\mathbb{R}^4$ is right-handed. Combining our angular criterion with estimates from~\\cite{LS} (see also~\\cite{LSeq,LSsmall}), we answer a conjecture of \\'Etienne Ghys concerning the planar circular restricted three-body problem. For every positive mass ratio and every energy below the first Lagrange value, the regularized flow over each bounded component of the Hill region lifts to a right-handed flow on the three-sphere. Using~\\cite{LSHill} we obtain the same conclusion for the bounded component in Hill's lunar problem at every subcritical energy. In this problem we also obtain a positive lower bound on the transverse angular speed in a suitable frame, uniform in the energy after rescaling. We also prove right-handedness for the lift to the three-sphere of the geodesic flow of a Riemannian two-sphere whose curvature is pinched by more than $1/4$. For an arbitrary dynamically convex contact form on the three-sphere we prove that two distinct periodic orbits link positively and that every nonempty finite collection of periodic orbits binds an open book whose pages are $\\partial$-strong positive global surfaces of section. The argument for periodic orbits uses sutured embedded contact homology and pseudoholomorphic curves of possibly positive genus.",
+   "authors": [
+    "Umberto L. Hryniewicz",
+    "Pedro Salom\\~ao"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "厳密に凸なエネルギーレベル上の右巻き性とGhysの予想",
+   "summary_ja": "本論文は、R^4内の滑らかでコンパクトかつ厳密に凸なエネルギーレベル上のReebフローが右巻きであることを証明する。この結果を用いて、平面円周制限三体問題におけるGhysの予想を解決し、特定のエネルギー範囲でHill領域の正規化フローが3次元球面上で右巻きフローに持ち上がることを示した。さらに、曲率が1/4以上ピンチされたリーマン2次元球面の測地線フローや、3次元球面上の任意の動的に凸な接触形式に関する周期軌道のリンク構造やセクション面の性質についても理論的枠組みを構築した。",
+   "relevance": 15,
+   "relevance_reason": "軌道力学の基礎理論だが、MLや高速化手法は含まないため低評価"
+  },
+  {
+   "source": "arXiv",
+   "title": "Interpreting a multi-device brain foundation model with the Jacobian lens",
+   "url": "https://arxiv.org/abs/2612.39959",
+   "summary": "Brain activity can be measured with a range of recording devices, e.g.~electroencephalography (EEG), magnetoencephalography (MEG), intracranial EEG (iEEG), functional MRI (fMRI), and functional near-infrared spectroscopy (fNIRS). Although these can provide complementary views of the same underlying neural processes, analysis methods have largely been developed for each device in isolation. Recent foundation models trained on recordings from several devices offer a unified alternative, yet it remains unclear whether they learn representations common to these devices or encode each one separately. Here, we examine this question in the Universal Brain Model (UBM), which was pretrained on all five devices, with each training example coming from a single device. We adapt the Jacobian lens, a method developed to interpret language models, so that each layer of the UBM can be read in terms of the recorded brain signal. The lens closely predicts the signal decoded from the model's output at every layer, with a correlation of 0.93--0.99, and identifies a small set of directions on which this signal depends. We find that these directions are partly shared between EEG and both MEG and iEEG, with no evidence of this for fNIRS, and that matched directions tend to represent activity in the same frequency band. This sharing largely disappears when the weights of the model are randomised, but extends to EEG from other datasets, indicating that it is learned during training and does not require the devices to be recorded together. These results show that a foundation model can learn structure common to different devices without being trained to match simultaneous recordings, and demonstrate how the Jacobian lens can be adapted to examine what such models learn.",
+   "authors": [
+    "Sabrina Henry",
+    "Matthew J. Brookes",
+    "Jonathan Leach"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "ヤコビアンレンズを用いたマルチデバイス脳ファウンデーションモデルの解釈",
+   "summary_ja": "本研究では、EEGやMEGなど5種類の脳計測デバイスで事前学習された「Universal Brain Model (UBM)」の内部表現を、言語モデル解釈手法であるヤコビアンレンズを適応させて分析した。各層の出力が脳信号を高精度に予測し、EEGとMEG/iEEG間で周波数帯域に応じた共通方向性が存在することを示した。これらの共通構造は訓練を通じて学習されたものであり、同時記録データがなくても異なるデバイス間の統合表現を形成できることを実証している。",
+   "relevance": 15,
+   "relevance_reason": "脳科学特化であり、LLM効率化や軌道力学との直接的な関連性が低い"
+  },
+  {
+   "source": "arXiv",
+   "title": "Algebraic limit cycles of every even degree in cubic polynomial systems",
+   "url": "https://arxiv.org/abs/2612.40505",
+   "summary": "For every positive integer $N$, we construct a cubic polynomial system with integer coefficients whose unique periodic orbit is a hyperbolic attracting algebraic limit cycle of degree $2N$ and Poincar\\'e multiplier $e^{-4\\pi}$. For $N>1$ the curve of least degree containing the cycle has just one other real point, the origin, of multiplicity $2N-2$. For each $n\\geq 3$ and $N\\geq 1$, we also construct a system of degree $n$ whose unique periodic orbit has algebraic degree $2N$ and the same multiplier. For systems with linear part $(x,y)$ and homogeneous nonlinearity of degree $2k+1$, $k\\geq 1$, we show that the possible degrees of algebraic limit cycles are precisely the positive even divisors of $2k$ and all even integers greater than $2k$.",
+   "authors": [
+    "Changjian Liu",
+    "Ziwei Zhuang"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "orbit",
+   "topics": [
+    "orbit"
+   ],
+   "title_ja": "三次多項式系におけるすべての偶数次数の代数的極限環",
+   "summary_ja": "本論文は、任意の正整数Nに対して、その唯一の周期軌道が次数2Nの双曲的引き込み代数的極限環となる三次多項式系を整数係数で構成する。さらに、次数nの系における代数的極限環の次数の制約条件を特定し、線形部分が(x,y)で非線形項が次数2k+1の系において、可能な代数的極限環の次数が2kの正の偶数約数および2kを超えるすべての偶数整数であることを証明する。",
+   "relevance": 10,
+   "relevance_reason": "純粋数学の微分方程式論であり、MLや軌道力学との関連性が極めて低い"
+  },
+  {
+   "source": "arXiv",
+   "title": "From Netlist to Schematic: A CDK with AI Reasoning and AI-Native Tools",
+   "url": "https://arxiv.org/abs/2612.40264",
+   "summary": "A netlist specifies which terminals connect, but leaves the drawing to the engineer. GUARD is a circuit design kit (CDK) [1] that turns analog netlists into verified schematics. A deterministic engine places devices, routes wires, and reconstructs connectivity from the drawing. When several layouts are plausible, a foundation model acts as a policy over a constrained set of structural choices. The engine redraws the circuit and checks the result against the input netlist and the verified draft. GUARD passed connectivity and geometry checks on all 152 circuits. On the 85 circuits where both GUARD and Weave passed and drew all eligible connections explicitly, GUARD produced 80.7% fewer crossings and 77.8% fewer bends in total. GPT-6.2-Sol passed on 89.5% of circuits when drawing directly. With deterministic routing, all three models tested in both modes exceeded 91%. On 113 circuits with unresolved choices, the gate prevented 26 regressions and yielded improvements on 23 circuits with GPT-6.3-Astra. GUARD exports interactive SVG and generates editable OpenAccess schematics in Cadence Virtuoso via SKILL given the target PDK symbols.",
+   "authors": [
+    "Silicon Team"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "ネットリストから回路図へ：AI推論とAIネイティブツールによるCDK",
+   "summary_ja": "アナログ回路のネットリストから検証済み回路図を自動生成するツールGUARDを提案する。決定論的エンジンによる配置・ルーティングと、基礎モデルによる構造選択ポリシーを組み合わせ、接続性と幾何学的整合性を保証する。既存手法と比較し、交差数と曲がり角を大幅に削減し、高信頼な回路図生成を実現した。Cadence Virtuosoとの連携により、実務的な設計フローへの統合を可能にする。",
+   "relevance": 10,
+   "relevance_reason": "LLM活用だが対象が電子回路設計であり、軌道力学やML手法全般との関連は低い"
+  },
+  {
+   "source": "arXiv",
+   "title": "Data-Centric Reward Model Debiasing via Annotation Auditing",
+   "url": "https://arxiv.org/abs/2612.40318",
+   "summary": "Reinforcement learning from human feedback relies on reward models trained on annotated responses to capture preferences, but the annotations may systematically overemphasize superficial attributes such as response length or formatting. Such biases can propagate into learned rewards and contribute to reward hacking. While multi-aspect feedback offers finer-grained supervision and has been shown to improve reward-model robustness, it does not by itself eliminate biases in the annotation process. We further exploit the structure of multi-aspect feedback to audit annotation faithfulness using \\textbf{Annotation Predictive Contrast} (AP-Contrast), the reduction in label prediction loss achieved by conditioning on the evaluation rubric. We calibrate and convert these contrasts into normalized weights for reward-model training. Extensive experiments show that reweighting weakens associations between learned rewards and multiple superficial response attributes, with aspect-dependent reductions that suggest sensitivity to the evaluation criterion. The resulting reward models also show improved robustness to misleading response cues while maintaining or improving general judging accuracy.",
+   "authors": [
+    "Lijinghua Zhang",
+    "Sixing Lu",
+    "Ge Li",
+    "Tian Xie",
+    "Hengrui Cai",
+    "Rui Song"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "SIEVE: Estimate-Aware Clustering in the Query-Induced Space for Sparse Attention",
+   "url": "https://arxiv.org/abs/2612.40324",
+   "summary": "Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate groups of keys through their centroids. Existing methods cluster keys by angular similarity, even though attention depends on the inner products between keys and decoding queries. Keys that are close in angle can therefore induce very different logits, causing important keys to be diluted in both retrieval and estimation. We introduce SIEVE, which clusters keys in the score space induced by the query distribution. Its objective minimizes residual logit error under a robust query-induced metric and places additional weight on keys that are likely to become important retrieval targets. We show that this objective controls the errors of the attention estimate and the probability that important keys are not retrieved. On long-context benchmarks, SIEVE outperforms training-free sparse-attention baselines at equal budget and remains close to full attention while using only a small fraction of the KV cache. On long-reasoning benchmarks, it shows no significant difference from full attention in mean accuracy and retains more multi-sample coverage than the sparse baselines. Code is available at \\url{https://github.com/nguyenngocbaocmt02/SIEVE}.",
+   "authors": [
+    "Bao Nguyen",
+    "Dimitris Tsaras",
+    "Hieu Trung Nguyen",
+    "Ruifeng She",
+    "Xiaojin Fu",
+    "Mingxuan Yuan"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "llm",
+   "topics": [
+    "llm",
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
+   "url": "https://arxiv.org/abs/2612.39772",
+   "summary": "Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can. For every partial recursive function f, there is one fixed transformer with a single layer that, given the prompt bos a^n and greedy chain-of-thought decoding over exact rational numbers, halts exactly when f(n) is defined and then outputs f(n) in unary. This holds for vanilla linear attention, normalized linear attention and the delta rule, and halting is undecidable for all three. The proof simulates counter machines one token per step: the last token carries the machine's label, and the attention state holds its counters. A Lean proof of Minsky's theorem links counter machines to the partial recursive functions, and all proofs use only Lean's standard axioms. With fixed precision the same models accept only regular languages, so precision is the resource that must grow. Our constructions need O(log t) bits after t tokens for vanilla and normalized attention, and O(t) bits for the delta rule. We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization of competence rather than a defect of the result.",
+   "authors": [
+    "Shaotong Sun"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "A Randomized Sketching Framework for Weak-Form PDE Identification from Streaming Data",
+   "url": "https://arxiv.org/abs/2612.39832",
+   "summary": "Offline weak-form sparse identification of nonlinear dynamics (WSINDy) processes the full dataset in batch. We develop a streaming WSINDy formulation to identify partial differential equations (PDEs) from high-resolution data under memory constraints. Separable space-time test functions enable streaming assembly of the overdetermined linear system by separating spatial integration of incoming snapshots from deferred temporal integration. A snapshot records the field over the spatial grid at one sampling time. Each snapshot yields a block of $K_x$ rows, one per spatial query point. The block contains a target vector for the selected state component and a library matrix with one column per candidate PDE term. We use randomized sketching to reduce storage. A single fixed Gaussian sketch, shared by all snapshots, reduces each block from $K_x$ to $k$ rows. It combines only rows from the same sampling time. We integrate the retained blocks over the full observation interval. Sparse regression estimates PDE coefficients without reconstructing the original snapshots. For fixed $k$, storage per sketched block is independent of spatial resolution. The empirically selected $k$ is the only additional tuning parameter. We derive a sufficient condition on $k$ under which the relative difference between the solutions to the sketched and unsketched full-library least squares sub-problems associated with the sparse regression is bounded with high probability. Empirical tests on four benchmark PDEs show accuracy comparable to offline WSINDy with reduced memory requirements. The method provides more reliable recovery of the correct terms than an online variant of WSINDy under comparable, limited memory budgets.",
+   "authors": [
+    "Kyuwon Lee",
+    "Alireza Doostan"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Positive polynomials on the sphere: average-case degree bounds for sum-of-squares representations",
+   "url": "https://arxiv.org/abs/2612.39852",
+   "summary": "We propose a new probabilistic approach for studying sum-of-squares (SOS) representations of positive polynomials on the unit sphere. We combine techniques from random real algebraic geometry with existing degree bounds for SOS representations in the worst-case and generic regimes to obtain the first asymptotic results on the average-case complexity of SOS representations under a fixed-dimensional Gaussian model. The applied counterpart of our results is an average-case analysis of the convergence rate of the SOS hierarchy for polynomial optimization on the sphere. In particular, we prove that for any $\\alpha < 14/3 \\approx 4.67$, the \\emph{expected} error of the hierarchy at level $k \\in \\N$ is at most $O(1/k^{\\alpha})$, while its \\emph{worst-case} error is known to be in~$\\Theta(1/k^4)$ for normalized forms. Furthermore, we show that the expected error of the hierarchy is at least $\\Omega(1/k^{284})$, ruling out superpolynomial convergence in $k$ on average. Our results apply for all centered non-degenerate Gaussian distributions on the space of homogeneous polynomials, and also generalize to the setting of smoothed analysis, which interpolates between the average and the worst case.",
+   "authors": [
+    "Lorenzo Baldi",
+    "Khazhgali Kozhasov",
+    "Lucas Slot"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "A Robust SLAM System Enhanced for Degenerate Motion Scenarios via Semantic Filtering and Bayesian Motion Consistency",
+   "url": "https://arxiv.org/abs/2612.39860",
+   "summary": "Dynamic SLAM methods based on epipolar constraints provide a simple and efficient solution for distinguishing dynamic features. However, such constraints tend to fail under geometrically degenerate motion scenarios, such as pure rotation, long-range linear motion, or coplanar scene structures, leading to misclassification of dynamic features, trajectory drift, and inaccurate map reconstruction. To address these challenges, a parallel SLAM framework is proposed, integrating semantic guidance, degeneracy-aware dynamic feature discrimination, and robust keyframe selection to handle degenerate motions. Without requiring inertial measurements, the proposed method relies solely on visual information to enable dynamic feature removal, avoiding IMU drift. Specifically, a lightweight object detection module is introduced using the fast and compact YOLO-FASTEST model, enabling efficient semantic perception to provide prior information for dynamic point removal. Furthermore, a multi-frame Bayesian motion consistency criterion is proposed that jointly considers camera motion priors and observation residuals of feature points to enable dynamic feature discrimination in degenerate scenarios. In addition, an adaptive multi-metric keyframe insertion strategy is designed, jointly considering pose change magnitude, image entropy variation, and the ratio of constrained pixels, to enhance keyframe selection under motion-degenerate scenes. Experimental results demonstrate that the proposed method achieves superior trajectory accuracy and map completeness under various dynamic interference conditions, while maintaining real-time performance.",
+   "authors": [
+    "Sheng Xu",
+    "Jianlong Deng",
+    "Rongli He"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Learning with Erasures",
+   "url": "https://arxiv.org/abs/2612.39885",
+   "summary": "We study learning with erasures, where each training sample reveals its label and a random subset of its input coordinates. Each coordinate is retained independently with probability $q$, and the goal is to predict on fully observed inputs. Which concept classes can be learned from polynomially many such samples, and which admit polynomial-time algorithms? We answer these questions for halfspaces with margin $\\gamma$ on the unit ball in $\\mathbb{R}^d$. For fixed $q\\in(0,1)$ and constant accuracy and confidence, we show that the distribution-free sample complexity is $\\exp(\\Theta_q(\\min\\{d,1/\\sqrt{\\gamma}\\}))$. We give a proper learner with running time polynomial in the dimension and sample size, and prove a matching statistical lower bound against computationally unrestricted, possibly improper learners. The algorithm uses a low-degree convex polynomial loss with unbiased gradient estimates from erased samples. The lower bound combines moment matching with contraction of Hermite components under coordinate erasure. In contrast, we show that access to independent, fully observed unlabeled samples from the same input distribution removes this exponential cost. Our algorithm uses $O_q(1/\\gamma^2)$ erased labeled samples and the same number of clean unlabeled samples.",
+   "authors": [
+    "Yiwen Kou",
+    "Yimeng Wang",
+    "Raghu Meka"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Scaling Laws of Machine Learning Conference Peer Review",
+   "url": "https://arxiv.org/abs/2612.39915",
+   "summary": "Submissions to machine learning conferences have grown exponentially over the past decade. Under this increasing strain, how well does peer review succeed at identifying good papers to accept and strong papers to award? We answer these questions with a model of the review process, grounded in the measurable outcome of how a submission fares if reviewed by two independent committees, and calibrated to real NeurIPS 2014 and 2021 experimental data. The answer depends primarily on how each tier -- Accepted, Spotlight, Oral, Best Papers -- scales with the number of submissions. We find that: (1) The number of submissions in each tier follows a power law in the number of submissions N; (2) Best Papers (N^0) are a lottery among good papers that become ever less meritocratic as submissions grow; (3) Acceptances (N^1.05) are invariant to conference size, but remain coin tosses; (4) Oral or Better (N^0.59) & Spotlight or Better (N^0.70) live in the middle; (5) Chairs give about half of the awards to papers the scores would not pick, usually without saying why; and (6) More reviewers cannot fix the award process, because the chair unilaterally decides. These conclusions are robust to modeling assumptions we tested, including rubric scores, noise distributions, and reviewer inattention. Overall, ML conference peer review is largely a lottery at every tier, and its awards become more of a lottery as conferences grow. Our recommendation is that machine learning conferences should (a) drop the meritocratic facade and allocate acceptances and awards by explicit lottery, or (b) work to reduce the number of submissions, or (c) commit to more independent chair reviewers and test by duplicating award decisions.",
+   "authors": [
+    "Rylan Schaeffer"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Learning Instance-Specific Neural Decision Trees with Hypernetworks",
+   "url": "https://arxiv.org/abs/2612.39928",
+   "summary": "Decision trees are widely used for their conceptual simplicity and inherently interpretable rule-based structure. However, their interpretability is typically achieved through a single global model, which can limit predictive performance on complex tabular tasks, compared with modern black-box methods. Moreover, many decision-support applications primarily require explanations of individual predictions, rather than global model understanding. Motivated by this, we introduce Hypernetwork-based Neural Decision Trees (HNDT), an end-to-end framework for learning instance-specific decision trees with hypernetworks. By combining the expressive power of deep neural networks with the interpretability of decision trees, HNDT derives its predictive capacity from a continuum of locally adapted trees rather than a single global tree. Each generated tree operates directly in the original feature space, providing human-readable if--then rules that explain its prediction. Unlike post-hoc explanation methods, HNDT produces intrinsic, rule-based explanations directly from its predictive mechanism, without relying on external approximations. Experiments on diverse tabular benchmarks show that HNDT outperforms linear models and conventional decision trees, while achieving predictive performance comparable to multilayer perceptrons, instance-specific linear predictors, and explainable boosting machines. These results demonstrate the potential of HNDT for accurate and intrinsically interpretable tabular learning.",
+   "authors": [
+    "Simone Piaggesi",
+    "Francesco Spinnato",
+    "Martina Cinquini",
+    "Riccardo Guidotti"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Detecting Co-Occurring Causes of Non-Stationarity with Statistical and Topological Features",
+   "url": "https://arxiv.org/abs/2612.39945",
+   "summary": "In this study, we examine whether topological features help distinguish trends, structural breaks, changes in volatility, and anomalies when they occur together in a time series. We formulated the problem as a multi-label classification task and trained a binary detector for each of eight mechanisms. Using 36,000 simulated series in 72 classes, we assessed how detection accuracy varied with the number of co-occurring mechanisms. We compared models trained on TSFresh features alone with models that also use summaries of persistent homology. The comparisons controlled for the number of features and for local variability measured in the same windows. In an independently generated sample, we focused on series with four co-occurring mechanisms. Adding topological features increased mean balanced accuracy across the eight detectors by 2.6 percentage points with logistic regression and 1.1 points with gradient boosting. After adjustment for multiple testing, the overall gain remained significant for logistic regression. For gradient boosting, only the gain for mean shifts remained significant. In external simulations, the combined detectors outperformed single fixed-specification classical tests at the 5% level for every mechanism tested except variance shifts. Identifying the complete set of mechanisms remained difficult, and false alarms were common on stationary reference series. Overall, we found that adding topological features was most beneficial for detecting volatility and mean shifts.",
+   "authors": [
+    "\\.Ismail G\\\"uzel",
+    "Ceylan Yozgatl{\\i}gil"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "When Does Gradient Descent Find the Fastest Algorithm? Energy, Dynamics, and Catalysis",
+   "url": "https://arxiv.org/abs/2612.39951",
+   "summary": "When several algorithms fit the data, does weight decay decide which one training learns? In bilinear networks each hidden unit computes one product, making any zero-error network an explicit algorithm such as 8-product schoolbook or 7-product Strassen matrix multiplication. Inspired by physical chemistry, we study matrix, algebra, group, and $SO(3)$ operators, showing how weight decay and dynamics jointly select an algorithm via thermodynamics, kinetics, and catalysis. Thermodynamically, saving multiplications often requires larger cancelling weights, so standard $L_2$ decay favors schoolbook matrix multiplication, whereas deeper per-unit factorization favors fewer products beyond an exact crossover proved across all 7-product $2\\times 2$ schemes. Kinetically, continuous training overrides this preference in both directions. We prove for all $n\\times n$ matrices that schoolbook rules remain local minima at every width, trapping nearby gradient flow and empirically locking in Adam even when fast schemes cost less. Conversely, small-initialization gradient descent grows units sequentially and escapes via a saddle-plateau timing race even when $L_2$ decay prefers schoolbook, yet curvature walls and multi-step plateaus stall it on targets like $3\\times 3$ matrices. Drawing on crystal vacancies, deleting one unit, refitting on the unchanged loss, and keeping the step only if the objective drops crosses this barrier when fewer products cost less, recovering Strassen and 23-product $3\\times 3$ schemes without presetting rank. Extended to $SO(3)$-equivariant layers up to $l\\le 4$, this matches proved lower bounds on five paths, cuts layer products by 37% to 47%, and speeds up matched compiled PyTorch layers by $1.6\\times$ to $3.2\\times$ on GH200 GPUs.",
+   "authors": [
+    "Wenkai Han"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Grid Optimization Foundational Models with Multi-Task Pre-Training",
+   "url": "https://arxiv.org/abs/2612.39979",
+   "summary": "Recent research on neural grid optimization has received considerable attention due to the promise of producing solutions of reasonable accuracy at orders-of-magnitude speedup compared to classical methods. The vast majority of prior work in this field considers the classical Optimal Power Flow formulation, though Transmission System Operators (TSOs) have to solve many other optimization problems when planning and operating the grid. This paper explores using multi-task learning techniques to train a foundational grid optimization model. Unlike prior work that attempts to achieve topology generalization, we instead focus on solving multiple different problems while specializing to the topology, operational capabilities, and responsibilities of a particular TSO. We argue that this multi-task-single-operator setting is both more aligned with real-world deployment constraints and results in better performance: results on small and large test cases show that models simultaneously pre-trained on three distinct optimization tasks achieve positive transfer, outperforming equivalent single-task models.",
+   "authors": [
+    "Michael Klamkin",
+    "Eric Perim",
+    "Christoffel Doorman",
+    "Kyri Baker",
+    "Miha Zgubi\\v{c}",
+    "Steven Bohez",
+    "Azzeddine Chenine",
+    "Yuan Chen",
+    "Sofia Liguori",
+    "\\c{C}a\\u{g}lar \\\"{U}nl\\\"{u}",
+    "Sophie Elster",
+    "Sims Witherspoon",
+    "Andreas Fidjeland",
+    "Anna Koivuniemi",
+    "Peter Battaglia",
+    "Marc Peter Deisenroth",
+    "Luis Piloto"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Retain-Forget Limits and Tradeoffs in Machine Unlearning with Partial Information",
+   "url": "https://arxiv.org/abs/2612.40003",
+   "summary": "Machine unlearning is commonly framed as an approximation to retraining on the retained data. While prior literature typically characterizes unlearning as a tradeoff between computational efficiency and accuracy, this work reframes the task as an optimization problem constrained by partial information, i.e., the limited knowledge of the retained dataset available to the unlearning algorithm through the algorithm input, such as the original model, forgetting data, local Hessian of the training loss, and subset of retained data, but not the full retained data. We formalize the resulting ambiguity through the set of feasible datasets consistent with the same partial information, and define retain-set excess risk and forget-set unlearning risk, which measure the gap between an unlearned model and the retraining oracle on the retained and forgetting data respectively. For least-squares regression, we decompose both risks into algorithm-dependent fitting terms and algorithm-independent ambiguity floors. We then construct a two-layer ReLU example, showing that both ambiguity floors scale as $\\Omega(k)$, where $k$ is the forget-set size, even when the algorithm utilizes the original model, the forget set, and local Hessian. We further show that the retain and forget fitting objectives need not share a minimizer, yielding a Pareto tradeoff between the two goals. Finally, for representative first- and second-order unlearning methods, we derive matching $O(k)$ risk upper bounds under suitable regularity conditions and analyze their tradeoff between retain and forget.",
+   "authors": [
+    "Xiwei Cheng",
+    "Ilan Shomorony",
+    "Han Zhao"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Mixing Beats Cross-Fitting: Multiview Ensembles for Multimodal Tabular Learning",
+   "url": "https://arxiv.org/abs/2612.40043",
+   "summary": "In multimodal tabular learning, image and text columns are encoded with pretrained encoders, and the embeddings are then passed to a tabular head. Recent work has shown that fine-tuning the encoders on the target often improves performance. However, fine-tuning the encoder on the same set as the downstream tabular head introduces a distribution shift: the encoder overfits the training labels, so the head is fit on embeddings that are more predictive than the ones it sees at test time. Out-of-fold cross-fitting, which is the standard remedy for such leakage, does not carry over to embeddings, because separately tuned encoders embed rows into different spaces. We propose MMView for ensemble-based tabular heads such as tabular foundation models. Each member of the ensemble receives its embeddings either from a layer of the frozen encoder or from one of several LoRA adapters fine-tuned jointly in a single run. On the recent MulTaBench benchmark of image-text-table datasets, our method sets a new state-of-the-art and expands the cost-accuracy frontier.",
+   "authors": [
+    "Renat Sergazinov",
+    "Georgii Bulgakov",
+    "Artem Babenko"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Non-Conservative Sinkhorn: Optimal Transport with Dissipation",
+   "url": "https://arxiv.org/abs/2612.40052",
+   "summary": "Optimal transport (OT) assumes mass is conserved, yet in many settings, including portfolio rebalancing with transaction costs, Mixture-of-Experts routing, and logistics with spoilage, mass dissipates in transit. We develop NC-Sinkhorn, the first scalable Sinkhorn-type solver for discrete non-conservative OT (NC-OT), where an edge-dependent preservation map $m_{ij} \\le 1$ encodes edge-dependent mass loss while hard marginal constraints are maintained. Edge-dependent mass loss breaks the rank-one factorization that makes classical Sinkhorn efficient; we identify a dual consistency condition unique to NC-OT and enforce it via a coupled Newton step that preserves $O(NM)$ per-iteration cost. We establish convergence for exact column projections and a safeguarded finite-Newton variant, and give a separate $O(\\delta^{-2})$ feasibility bound for a sequential variant. Structured preservation maps admit progressively cheaper updates, including an $O(N+M)$ closed form in the separable cost-aligned case $c = 1 - m$. On benchmarks up to $N = 5000$, NC-Sinkhorn achieves over 600x speedup versus LP solvers. We demonstrate two applications: portfolio rebalancing with transaction costs and taxes, where the separable bid-ask structure yields real-time solves for large portfolios; and Mixture-of-Experts routing, where the converged NC-OT transport plan is exactly quality-weighted balanced, without auxiliary losses or token dropping, while matching or exceeding standard baselines.",
+   "authors": [
+    "Atithi Acharya",
+    "Yue Sun",
+    "Rudy Raymond",
+    "Javier Lopez-Piqueres",
+    "Brandon Augustino",
+    "Shouvanik Chakrabarti",
+    "Junhyung Lyle Kim",
+    "Charlie Che"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+   "url": "https://arxiv.org/abs/2612.40054",
+   "summary": "Code migration, porting a working program from one language to another, is a high-value but slow and risky engineering task, spanning the modernization of legacy COBOL systems and translation between modern languages. We introduce Code Migration, a benchmark that evaluates whether AI models can autonomously reproduce an existing program's behavior in a new language. It comprises two splits: a modern-to-modern CLI split of 30 open-source command-line applications, each migrated into four target languages among Python, Java, Kotlin, Rust, and C++, and a legacy-to-modern COBOL split of 10 COBOL-to-Java migrations. Crucially, migrations are judged by behavior rather than code similarity: a submission scores by the fraction of a hidden behavior-test suite that the rebuilt program passes when driven through its interface, and a separate anti-cheat checker zeroes submissions that wrap the original, copy reference artifacts, hard-code outputs, or use the wrong language. Across 23 frontier and open-weight models run in a long-horizon agentic sandbox, we find autonomous migration far from solved: the strongest model reaches 55.1% overall accuracy on hidden test cases, the two splits reward distinct skills, and accuracy and cost diverge by orders of magnitude.",
+   "authors": [
+    "Dilhan Salgado",
+    "Hung Tran",
+    "Langston Nashold",
+    "Rayan Krishnan"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "A massive MIMO-based CSI Dataset for Wireless UE Tracking",
+   "url": "https://arxiv.org/abs/2612.40084",
+   "summary": "Channel State Information (CSI) obtained from massive Multiple-Input Multiple-Output (MIMO) systems has emerged as a valuable source of information for localization, tracking, and wireless sensing applications. Recent advances in machine learning have increased the demand for realistic and accurately labeled CSI datasets that enable the development and benchmarking of data-driven tracking algorithms. This paper presents a new massive MIMO CSI dataset for User Equipment (UE) tracking collected using the 64-antenna KU Leuven massive MIMO testbed and a motion-capture system providing accurate ground-truth positions. The dataset comprises measurements in three indoor room layouts with varying obstruction levels and includes static, robotic, human-carried, and multi-user scenarios. Mobile measurements contain both structured robot trajectories and natural human movement patterns with varying speeds. Each experiment is repeated three times to facilitate reproducible evaluation and robustness analysis. In total, the dataset contains over 45 minutes of synchronized CSI and position measurements. The combination of controlled obstacle layouts, multiple UE types, multi-user experiments, and motion-capture ground truth makes the dataset a valuable benchmark for CSI-based localization, tracking, sensing, and machine learning research.",
+   "authors": [
+    "Luisa Schuhmacher",
+    "Georgios Mystriotis",
+    "Robbert Beerten",
+    "Achiel Colpaert",
+    "Qing Zhang",
+    "Hazem Sallouha Sofie Pollin"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Blink: Efficient Egocentric Video Labeling for Robot Foundation Models",
+   "url": "https://arxiv.org/abs/2612.40092",
+   "summary": "Robot foundation models are increasingly trained on egocentric video, recorded by people who wear head-mounted cameras while performing everyday tasks. The largest corpora already exceed a million hours. Before such video can be used for training, every frame must be labeled with the poses of the wearer's head and hands. Existing labeling pipelines obtain the head pose by running visual Simultaneous Localization and Mapping (SLAM) on every frame, which accounts for 74%-85% of their end-to-end time and makes their GPU cost grow linearly with the size of the corpus. We observe that SLAM is designed for arbitrary video, whereas egocentric manipulation video is much narrower: the head moves slowly and unevenly, and the video codec has already captured its motion as motion vectors. In this paper, we present Blink, an egocentric video labeling system that exploits these properties to spend GPU time precisely where it is needed. Blink tracks head motion on the CPU using motion vectors and pixel tracking, and runs SLAM only on sparse anchor frames that are chosen before any GPU work and placed more densely where the head moves fast. It is a drop-in replacement for existing pipelines, with a single parameter that trades GPU cost for accuracy. We evaluate Blink on more than 370,000 clips from five public datasets. It reduces GPU hours by 7.9-11.8x compared to SLAM at the same accuracy, making end-to-end labeling 2.6-4.1x faster. We also train robot models on its labels and show that they are as accurate as models trained on SLAM labels.",
+   "authors": [
+    "Runyu Lu",
+    "Shenggui Li",
+    "Ang Chen",
+    "Mosharaf Chowdhury"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Hybrid Linear Bandits with Biased Offline Data",
+   "url": "https://arxiv.org/abs/2612.40103",
+   "summary": "Linear bandits have been extensively studied due to their broad applications and solid theoretical foundations. However, purely online algorithms often suffer from high exploration costs, while purely offline approaches critically depend on the quality of offline data. To bridge this gap, we study a hybrid setting where (biased) offline data is available before online learning. We propose Hybrid LinUCB, an algorithm that leverages both offline and online information by constructing two confidence ellipsoids to trade off bias against the size of offline data. For $N$ offline action vectors $b_s\\in\\mathbb{R}^d$, let $\\Sigma_0=\\sum_{s=1}^N b_sb_s^\\top$ denote the offline Gram matrix. We derive regret upper bounds over $T$ online rounds that capture the dependence on the eigenvalues $\\{\\lambda_k(\\Sigma_0)\\}_{k=1}^d$ and on a valid bias certificate $V\\ge\\|\\theta_*-\\theta^{\\mathrm{off}}\\|_2$, where $\\theta_*$ and $\\theta^{\\mathrm{off}}$ are the online and offline reward parameters, respectively. Compared with existing work, our analysis imposes weaker and more general assumptions on offline data while exhibiting stronger adaptability across regimes. Moreover, it recovers and unifies prior guarantees within a single theoretical framework.",
+   "authors": [
+    "Kongchang Zhou",
+    "Zheshun Wu",
+    "Bochao Li",
+    "Wei Chen",
+    "Fang Kong"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "VegBench: Evaluating the Ecological Resolution of Geospatial Models with Expert Field Surveys",
+   "url": "https://arxiv.org/abs/2612.40122",
+   "summary": "Categorizing ecosystems is an important component of both ecological modeling and conservation decision-making. We introduce VegBench, the first geospatial benchmark to focus on how well models recover hierarchical categorization of ecosystems, from coarse groupings (i.e. forest vs. desert) down to fine-scale vegetation types useful for diverse ecological tasks like protecting threatened species and mitigating wildfire. VegBench standardizes decades of expert-collected vegetation classification and accuracy assessment field surveys across the state of California for the purposes of geospatial model benchmarking, spanning 43,227 surveys of 359 vegetation alliances. We utilize VegBench to compare modern geoFMs against remote sensing and environmental covariate baselines, and find that even the best current models can capture broad ecological structure but fall short as ecological resolution approaches the fine-grained distinctions required for conservation decision-making. VegBench offers the geospatial AI community a much needed testbed to assess whether and when models capture ecologically-meaningful variation. The benchmark and codebase are available at https://vegbench.csail.mit.edu",
+   "authors": [
+    "Lauren E. Gillespie",
+    "Elena Sierra",
+    "Kevin Valencia",
+    "Sherrie Wang",
+    "Sara Beery"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "Minimax Optimal Regret for Bandits with Multiple Optimal Arms",
+   "url": "https://arxiv.org/abs/2612.40129",
+   "summary": "We study multi-armed bandits with multiple optimal arms, a setting motivated by practical decision-making applications in which many candidates perform equally well. For $K$-armed bandits with $A$ optimal arms over horizon $T$, the minimax regret is known to be $\\widetilde{\\Theta}\\Big(\\frac{K-A}{\\sqrt{KA}}\\sqrt{T}\\Big)$, but the gap between the existing upper and lower bounds can be as large as a $\\log^{3/2} T \\log^{1/2} K$ factor. In this paper, we close this gap. We first propose two novel algorithms, for the regimes $A \\leq K/2$ and $A \\geq K/2$ respectively, based on dyadic peeling of the horizon and the retention of a near-optimal arm across iterations. We show that they achieve regret $O\\big(\\sqrt{KT/A}\\big)$ when $A \\leq K/2$ and $O\\Big(\\frac{K-A}{K}\\sqrt{T}\\Big)$ when $A \\geq K/2$. We further establish matching lower bounds for both regimes. Together, our upper and lower bounds settle the minimax regret of bandits with multiple optimal arms as $\\Theta\\Big(\\frac{K-A}{\\sqrt{KA}}\\sqrt{T}\\Big)$, up to constant factors.",
+   "authors": [
+    "Kaixuan Ji",
+    "Qiwei Di",
+    "Qingyue Zhao",
+    "Quanquan Gu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  },
+  {
+   "source": "arXiv",
+   "title": "DrGNN: Doppler-Routed Graph Neural Networks with Consistent Regression for Radar Perception",
+   "url": "https://arxiv.org/abs/2612.40135",
+   "summary": "Automotive radar is robust to adverse visibility and directly measures Doppler velocity, but its point clouds are sparse, noisy, and irregular. Existing radar graph neural networks (GNNs) typically treat velocity as an ordinary node feature and apply a homogeneous message function to all edges, leaving Doppler underused as a structural cue. We propose Doppler-Routed GNN (DrGNN), a radar graph perception model built on two radar-native priors. First, a Doppler-Coherent Router uses relative velocity to modulate edge-wise message passing through a shared message backbone and a lightweight correction branch. Second, an Object-Consistent Regression loss penalizes disagreement among absolute box predictions produced by radar points assigned to the same ground-truth object. These components preserve the graph construction, task heads, and post-processing pipeline of existing radar GNNs while aligning message passing and box regression with radar sensing physics and object-level perception. On RadarScenes, DrGNN improves test mAP from 56.4% to 60.4% and test mF1 from 77.3% to 79.1%, with the strongest gains on sparse vulnerable-road-user classes. These results support Doppler-conditioned message routing as an effective structural prior for radar graph perception.",
+   "authors": [
+    "Mahmoud Ali",
+    "Md. Al-Masrur Khan",
+    "Lantao Liu"
+   ],
+   "published": "2026-12-25T05:00:00+00:00",
+   "topic": "ml",
+   "topics": [
+    "ml"
+   ],
+   "title_ja": "",
+   "summary_ja": "",
+   "relevance": 0,
+   "relevance_reason": "（解析に失敗）"
+  }
+ ],
+ "news": [
+  {
+   "source": "The Verge AI",
+   "title": "Jensen Huang and the dark side of the founder myth",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+   "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
+   "published": "2026-12-25T12:00:00+00:00",
+   "topics": []
+  }
+ ]
+}
