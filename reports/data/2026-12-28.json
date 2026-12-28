@@ -1,0 +1,50 @@
+{
+ "enriched": true,
+ "papers": [],
+ "news": [
+  {
+   "source": "MarkTechPost",
+   "title": "From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026",
+   "url": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/",
+   "summary": "A field guide to 12 voice AI technologies that defined 2026, from full-duplex models to deepfake detection. Each section covers how it works, the best tools and where it breaks. The post From Full-Duplex Models to Voice Computer Use: Top 12 Voice AI Technologies of 2026 appeared first on MarkTechPost.",
+   "published": "2026-12-27T21:30:22+00:00",
+   "topics": []
+  },
+  {
+   "source": "Google DeepMind",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "summary": "",
+   "published": "2026-12-27T14:50:31+00:00",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "source": "MarkTechPost",
+   "title": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+   "url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
+   "summary": "CyberTofue has released Superintelligence 1, a 72.9M-parameter reasoning model pretrained on 20B tokens. Version 1.1.0 reports 18.95% on GSM8K and 79.40% on SciQ. We check the numbers, the training code and how it compares with small-model peers. The post Meet Superintelligence 1: A 72.9M Reasoning Model appeared first on MarkTechPost.",
+   "published": "2026-12-27T10:47:20+00:00",
+   "topics": []
+  },
+  {
+   "source": "MarkTechPost",
+   "title": "Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more",
+   "url": "https://www.marktechpost.com/2026/12/26/best-ai-code-review-tools/",
+   "summary": "We ranked the 9 best AI code review tools on the same 2 independent tests. Cubic comes first, followed by GitHub Copilot and CodeRabbit, with prices, strengths and limits for each. The post Best AI Code Review Tools in 2026: Cubic, Copilot, CodeRabbit, Qodo and more appeared first on MarkTechPost.",
+   "published": "2026-12-27T06:28:19+00:00",
+   "topics": []
+  },
+  {
+   "source": "MarkTechPost",
+   "title": "Meet Orion: A New Superhuman Optimization Software",
+   "url": "https://www.marktechpost.com/2026/12/26/orion-optimization-solver-slai-autokernel/",
+   "summary": "Orion is a mathematical optimization solver from SLAI and AutoKernel that does not rely on LLMs. Its self-reported charts show a lead over 2 unnamed commercial solvers, widest early on linear problems. The post Meet Orion: A New Superhuman Optimization Software appeared first on MarkTechPost.",
+   "published": "2026-12-27T05:43:54+00:00",
+   "topics": [
+    "llm"
+   ]
+  }
+ ]
+}
