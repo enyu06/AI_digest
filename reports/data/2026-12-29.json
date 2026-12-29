@@ -1,0 +1,74 @@
+{
+ "enriched": true,
+ "papers": [],
+ "news": [
+  {
+   "source": "MarkTechPost",
+   "title": "What Is a Token Factory? How It Works, Costs and Limits",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/",
+   "summary": "A token factory is computing infrastructure that turns power and prompts into AI tokens at volume. The name covers data centers, hosted APIs and software for GPU operators. This guide explains how one works, what tokens cost to make and buy, and how to test a provider. The post What Is a Token Factory? How It Works, Costs and Limits appeared first on MarkTechPost.",
+   "published": "2026-12-28T21:47:17+00:00",
+   "topics": []
+  },
+  {
+   "source": "MarkTechPost",
+   "title": "What Is MCP? How It Works, What It Costs and Where It Fails",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-mcp/",
+   "summary": "MCP (Model Context Protocol) is an open standard that connects AI applications to tools and data. You wrap a system once as an MCP server, and any AI app that speaks MCP can use it. The post What Is MCP? How It Works, What It Costs and Where It Fails appeared first on MarkTechPost.",
+   "published": "2026-12-28T16:51:35+00:00",
+   "topics": []
+  },
+  {
+   "source": "The Verge AI",
+   "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+   "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" […]",
+   "published": "2026-12-28T15:13:10+00:00",
+   "topics": []
+  },
+  {
+   "source": "The Verge AI",
+   "title": "I’m ready to hand my inbox over to AI",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+   "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
+   "published": "2026-12-28T13:00:00+00:00",
+   "topics": []
+  },
+  {
+   "source": "The Verge AI",
+   "title": "The year AI broke our faith in the written world",
+   "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+   "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perhaps assisted, by large language models. […]",
+   "published": "2026-12-28T12:30:00+00:00",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "source": "The Verge AI",
+   "title": "The AI race to where?",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+   "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development […]",
+   "published": "2026-12-28T12:00:00+00:00",
+   "topics": []
+  },
+  {
+   "source": "Phys.org ML/AI",
+   "title": "Hollywood inches toward acceptance of AI",
+   "url": "https://techxplore.com/news/2026-12-hollywood-inches-ai.html",
+   "summary": "When a production company said its new film would bring the late actor Val Kilmer back to life with the use of AI, Hollywood issued a collective howl of anguish, fretting it could signify the beginning of the end for people in America's movie capital.",
+   "published": "2026-12-28T10:49:35+00:00",
+   "topics": []
+  },
+  {
+   "source": "MarkTechPost",
+   "title": "What Is a Decision Model? How It Works, Best Models and Limits",
+   "url": "https://www.marktechpost.com/2026/12/28/what-is-a-decision-model/",
+   "summary": "A decision model is an AI model that picks from answers you define and returns a probability for each one. This guide explains how decision models work, how they compare with LLMs, which models lead and where they fail. The post What Is a Decision Model? How It Works, Best Models and Limits appeared first on MarkTechPost.",
+   "published": "2026-12-28T09:55:58+00:00",
+   "topics": [
+    "llm"
+   ]
+  }
+ ]
+}
